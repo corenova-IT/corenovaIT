@@ -10,7 +10,7 @@
 .bar-row li>a[aria-current=page]{color:var(--lime)}
 .more{margin-top:clamp(30px,3vw,50px)}
 
-.banner{position:relative;overflow:hidden;border-radius:var(--r);background:#010101;min-height:clamp(320px,38vw,620px);display:flex;align-items:flex-end}
+.banner{position:relative;overflow:hidden;border-radius:var(--r);background:#010101 url(assets/footer-bg.jpg) center/cover;min-height:clamp(320px,38vw,620px);display:flex;align-items:flex-end}
 .banner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .banner p{position:relative;padding:clamp(24px,3vw,56px);color:#fffadc;font-size:clamp(24px,3vw,52px);font-weight:600;line-height:1.15;max-width:18em}
 

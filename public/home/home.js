@@ -206,5 +206,18 @@ document.querySelectorAll('.snd').forEach(b => b.addEventListener('click', () =>
 }));
 // play each background video only while it is on screen
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !still.matches ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '200px' });
-document.querySelectorAll('video').forEach(v => seen.observe(v));
+const shown = new Set();
+const play = v => v.play().catch(() => {});
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !still.matches) { shown.add(e.target); play(e.target); }
+  else { shown.delete(e.target); e.target.pause(); }
+}), { rootMargin: '200px' });
+document.querySelectorAll('video').forEach(v => {
+  // a video stays hidden behind its still picture until it really plays, so phones never show a play button
+  const on = () => v.classList.add('on');
+  v.addEventListener('playing', on);
+  if (!v.paused) on();
+  seen.observe(v);
+});
+// Phones that block autoplay (battery or data saver) allow it after the first touch
+['touchend', 'click'].forEach(t => addEventListener(t, () => shown.forEach(v => { if (v.paused) play(v); }), { passive: true }));

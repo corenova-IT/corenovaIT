@@ -413,3 +413,9 @@ legend{font-size:clamp(18px,1.4vw,22px);font-weight:700;margin-bottom:14px}
   .c2:hover .vid,.c2:focus-within .vid{width:230%;height:116.4%;box-shadow:0 30px 90px rgba(0,0,0,.45)}
 }
 @media(max-width:900px){.card.c2{aspect-ratio:16/9;min-height:0}}
+
+/* until a video plays, show its still picture instead of the phone's play button */
+.js video:not(.on){opacity:0}
+video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.photo .ph,.ph2{background:#010101 url(assets/footer-bg.jpg) center/cover}
+.c2 .vid{background:#06141a url(assets/product-video.jpg) center/cover}

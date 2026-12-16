@@ -68,7 +68,7 @@ export function sitePage({ path: url, title, description, main }: Page): Respons
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(description)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE_URL}${url}`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, "")
-    .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=1">`);
+    .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=2">`);
 
   const menu = relink(between(source, '<svg width="0"', "</nav>"), hasForm).replace(
     new RegExp(`<a href="${url}">`, "g"),
