@@ -1,0 +1,190 @@
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine = matchMedia('(pointer:fine)').matches;
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+
+// Dynamic Island menu
+const isle = (() => {
+  const el = $('#isle'), mini = $('.mini'), row = $('.bar-row'), drop = $('#drop'), note = $('.note'), btn = $('#svcBtn');
+  const small = matchMedia('(max-width:900px)');
+  let state, timer, noteTimer, shownAt = 0;
+  const rest = () => small.matches || scrollY > innerHeight * .5 ? 'mini' : 'bar';
+  function set(s) {
+    if (s === 'bar' && small.matches) s = 'drop';
+    if (s === 'drop' && state !== 'drop') shownAt = performance.now();
+    state = el.dataset.state = s;
+    const box = { mini, bar: row, drop, note }[s];
+    el.style.width = box.offsetWidth + 'px';
+    el.style.height = box.offsetHeight + (s === 'drop' ? row.offsetHeight : 0) + 'px';
+    el.style.borderRadius = s === 'drop' ? '32px' : '34px';
+    mini.inert = s !== 'mini'; row.inert = s !== 'bar' && s !== 'drop'; drop.inert = s !== 'drop';
+    btn.setAttribute('aria-expanded', s === 'drop');
+    mini.setAttribute('aria-expanded', s === 'drop' || s === 'bar');
+  }
+  const later = (s, ms) => { clearTimeout(timer); timer = setTimeout(() => { if (state !== 'note') set(typeof s === 'function' ? s() : s); }, ms); };
+  const mouse = e => e.pointerType === 'mouse' && !small.matches;
+
+  el.addEventListener('pointerenter', e => { clearTimeout(timer); if (mouse(e) && state === 'mini') later('bar', 60); });
+  el.addEventListener('pointerleave', e => { if (mouse(e)) later(rest, 260); });
+  btn.addEventListener('pointerenter', e => { if (mouse(e)) later('drop', 90); });
+  $$('.bar-row li a, .bar-row>a').forEach(a => a.addEventListener('pointerenter', e => { if (mouse(e) && state === 'drop') later('bar', 160); }));
+  btn.addEventListener('click', () => {
+    clearTimeout(timer);
+    if (state !== 'drop') set('drop');
+    else if (performance.now() - shownAt > 350) set('bar');
+  });
+  mini.addEventListener('click', () => { clearTimeout(timer); set('bar'); (small.matches ? $('.shut') : $('.home')).focus({ preventScroll: true }); });
+  $('.shut').addEventListener('click', () => set('mini'));
+  el.addEventListener('click', e => { if (e.target.closest('a')) { clearTimeout(timer); set(small.matches ? 'mini' : rest()); } });
+  el.addEventListener('focusout', e => { if (e.relatedTarget && !el.contains(e.relatedTarget)) later(rest, 100); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && state !== rest()) { const was = state; set(rest()); if (was === 'drop') (state === 'mini' ? mini : btn).focus({ preventScroll: true }); } });
+  document.addEventListener('pointerdown', e => { if (!el.contains(e.target) && state !== 'note' && state !== rest()) set(rest()); });
+
+  // What section is on screen, and how far down the page we are
+  const marks = [['#top', 'CoreNovaIT'], ['#about', 'About'], ['#services', 'Services'], ['#works', 'Work'], ['#process', 'Process'], ['#white-label', 'White Label'], ['#testimonials', 'Testimonials'], ['#faq', 'FAQ'], ['#quote', 'Get a quote'], ['#contact', 'Contact']].map(([s, n]) => [$(s), n]);
+  const now = $('#now'), ring = $('#ring');
+  let lastY = scrollY;
+  function scrolled() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    ring.style.strokeDasharray = `${max > 0 ? scrollY / max * 100 : 0} 100`;
+    let name = 'CoreNovaIT';
+    marks.forEach(([m, n]) => { if (m.id !== 'top' && m.getBoundingClientRect().top < innerHeight * .45) name = n; });
+    if (now.textContent !== name) { now.textContent = name; if (state === 'mini') set('mini'); }
+    const moved = Math.abs(scrollY - lastY); lastY = scrollY;
+    if (moved && !el.matches(':hover') && (state === 'bar' || state === 'mini') && !small.matches && state !== rest() && !el.contains(document.activeElement)) set(rest());
+  }
+  addEventListener('scroll', scrolled, { passive: true });
+  addEventListener('resize', () => set(state === 'note' ? 'note' : rest()));
+  const start = () => { set(rest()); scrolled(); };
+  start(); addEventListener('load', start); document.fonts && document.fonts.ready.then(start);
+  return { note(text) {
+    $('#note').textContent = text; clearTimeout(timer); clearTimeout(noteTimer); set('note');
+    noteTimer = setTimeout(() => set(rest()), 2600);
+  } };
+})();
+
+// Scrolling bands: two identical halves so the loop has no seam
+const star = '<svg class="star"><use href="#star"/></svg>';
+const fill = (el, words) => { el.innerHTML = words.map(w => `<span>${w}</span>${star}`).join('').repeat(words.length > 3 ? 4 : 6); };
+const [m1, m2] = $$('[data-mq]');
+fill(m1, ['Our services']);
+fill(m2, ['AI', 'Websites', 'Apps', 'CRMs', 'SaaS', 'Motion', 'Design', 'SEO']);
+
+// Text that lights up word by word as you scroll
+const says = $$('.say').map(el => {
+  const n = +el.dataset.fill;
+  el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w${i < n ? ' on' : ''}">${w}</span>`).join(' ');
+  return { el, n, w: [...el.children] };
+});
+
+// Project cards: the "View" circle follows the cursor
+if (fine) $$('.work').forEach(card => {
+  const dot = card.querySelector('.view');
+  const move = e => { const r = card.getBoundingClientRect(); dot.style.translate = `${e.clientX - r.left}px ${e.clientY - r.top}px`; };
+  card.addEventListener('pointerenter', move);
+  card.addEventListener('pointermove', move);
+});
+
+// Numbers count up
+function count(el) {
+  if (calm) return;
+  const to = +el.dataset.count, t0 = performance.now();
+  (function f(t) {
+    const k = Math.min(1, Math.max(0, (t - t0) / 1300));
+    el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4)));
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
+}
+
+// "Get a quote" buttons tick the matching interest in the form
+$$('[data-pick]').forEach(a => a.addEventListener('click', () => {
+  const box = $$('#form [name=interest]').find(i => i.value === a.dataset.pick);
+  if (box) { box.checked = true; isle.note(`${box.value} added to your enquiry`); }
+}));
+
+// Send the enquiry to the site's contact API
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, sent = $('#sent'), button = form.querySelector('[type=submit]');
+  const d = new FormData(form), val = k => String(d.get(k) || '').trim();
+  const extra = [['Phone', val('phone')], ['Role', val('role')], ['Heard about us', val('source')], ['Budget', val('budget')]]
+    .filter(x => x[1]).map(x => x.join(': '));
+  button.disabled = true;
+  sent.className = 'sent';
+  sent.textContent = 'Sending\u2026';
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: val('name'), email: val('email'), company: val('company'), service: d.getAll('interest').join(', '), details: [val('message'), extra.join('\n')].filter(Boolean).join('\n\n') })
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.success) throw new Error((data && data.message) || '');
+    form.reset();
+    sent.textContent = data.message;
+  } catch (err) {
+    sent.classList.add('bad');
+    sent.textContent = err.message || "Couldn't send your message. Please email contact@corenovait.com.";
+  }
+  button.disabled = false;
+});
+
+// Reveal sections as they enter
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  if (e.target.matches('.c3')) e.target.querySelectorAll('[data-count]').forEach(count);
+  io.unobserve(e.target);
+}), { threshold: .12 });
+$$('.rv,.word').forEach(e => io.observe(e));
+
+// Buttons lean toward the cursor
+if (fine && !calm) $$('[data-magnet]').forEach(b => {
+  b.addEventListener('pointermove', e => {
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .35}px)`;
+  });
+  b.addEventListener('pointerleave', () => {
+    b.animate([{ transform: b.style.transform || 'none' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+    b.style.transform = '';
+  });
+});
+
+// One loop drives everything tied to scroll or cursor
+if (calm) { says.forEach(s => s.w.forEach(w => w.classList.add('on'))); return; }
+const hero = $('[data-hero]'), copy = $('[data-copy]'), ph2 = $('.ph2 video');
+const bands = $$('[data-mq]').map(el => ({ el, s: +el.dataset.mq, x: 0, w: 0, st: [...el.querySelectorAll('.star')] }));
+const size = () => bands.forEach(b => { b.w = b.el.scrollWidth / 2; });
+size(); addEventListener('resize', size); document.fonts && document.fonts.ready.then(size);
+let mx = 0, my = 0, cx = 0, cy = 0, last = scrollY, v = 0, rot = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+(function loop() {
+  const y = scrollY, vh = innerHeight;
+  v += (Math.max(-60, Math.min(60, y - last)) - v) * .12; last = y;
+  cx += (mx - cx) * .06; cy += (my - cy) * .06;
+  if (y < vh * 1.2) {
+    hero.style.transform = `translate3d(${cx * -26}px,${y * .16 + cy * -16}px,0) scale(${1 + y * .00012})`;
+    copy.style.transform = `translate(${cx * 34}px,${cy * 24 + y * .1}px) rotate(${y * .06}deg)`;
+  }
+  rot += .35 + Math.abs(v) * .25;
+  bands.forEach(b => {
+    b.x += b.s * (1.1 + Math.abs(v) * .35);
+    if (b.w) b.x = ((b.x % b.w) - b.w) % b.w;
+    b.el.style.transform = `translate3d(${b.x}px,0,0)`;
+    b.st.forEach(s => { s.style.transform = `rotate(${rot * Math.sign(b.s)}deg)`; });
+  });
+  const f = ph2.parentNode.getBoundingClientRect();
+  if (f.top < vh) ph2.style.transform = `scale(1.12) translateY(${f.top / vh * -4}%)`;
+  says.forEach(s => {
+    const r = s.el.getBoundingClientRect();
+    const n = Math.max(s.n, Math.round((vh * .78 - r.top) / (vh * .28 + r.height) * s.w.length));
+    s.w.forEach((w, i) => w.classList.toggle('on', i < n));
+  });
+  requestAnimationFrame(loop);
+})();
+})();
+// play each background video only while it is on screen
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !still.matches ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '200px' });
+document.querySelectorAll('video').forEach(v => seen.observe(v));
