@@ -195,6 +195,15 @@ addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.
   requestAnimationFrame(loop);
 })();
 })();
+// Sound on and off for the product video
+document.querySelectorAll('.snd').forEach(b => b.addEventListener('click', () => {
+  const v = b.parentNode.querySelector('video');
+  v.muted = !v.muted;
+  b.setAttribute('aria-pressed', !v.muted);
+  b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+  if (v.paused) v.play().catch(() => {});
+  if (b.matches(':focus:not(:focus-visible)')) b.blur();
+}));
 // play each background video only while it is on screen
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !still.matches ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '200px' });
