@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "CoreNovaIT",
     short_name: "CoreNovaIT",
     description:
-      "CoreNovaIT is a white-label web, app, design, and AI-integration partner for agencies that don't build in-house.",
+      "CoreNovaIT is a web, app, design, and AI-integration agency for businesses, with white-label services for other agencies.",
     start_url: "/",
     display: "standalone",
     background_color: "#0b0d12",

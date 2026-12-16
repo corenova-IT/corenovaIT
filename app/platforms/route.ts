@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import { heading, quoteForm } from "@/lib/blocks";
+import { sitePage } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Platforms" };
+export const dynamic = "force-static";
 
 const PLATFORMS = [
   {
@@ -17,7 +18,7 @@ const PLATFORMS = [
   {
     tag: "Guided build",
     name: "Wix",
-    blurb: "Template or fully custom design, built in the Wix Editor with the apps your client needs.",
+    blurb: "Template or fully custom design, built in the Wix Editor with the apps your business needs.",
     points: [
       "Wireframe and layout approval upfront",
       "Booking, forms & e-commerce app integrations",
@@ -50,7 +51,7 @@ const PLATFORMS = [
   {
     tag: "E-commerce",
     name: "WooCommerce",
-    blurb: "Store architecture and checkout built around your client's tax and shipping complexity.",
+    blurb: "Store architecture and checkout built around your tax and shipping needs.",
     points: [
       "Tax rules, shipping zones & payment gateways",
       "Product upload with variants, stock & SKUs",
@@ -71,31 +72,13 @@ const PLATFORMS = [
   },
 ];
 
-export default function PlatformsPage() {
-  return (
-    <section className="sec">
-      <div className="wrap">
-        <div className="eyebrow page-eyebrow">Platforms</div>
-        <h1 className="page-h1">Fluent in whatever your client already picked.</h1>
-        <p className="page-intro">
-          Each platform runs its own documented workflow, from discovery to
-          post-launch — nothing generic, nothing improvised.
-        </p>
-        <div className="grid-3" style={{ marginTop: 40 }}>
-          {PLATFORMS.map((p) => (
-            <article className="plat-card" key={p.name}>
-              <span className="plat-tag">{p.tag}</span>
-              <h3>{p.name}</h3>
-              <p>{p.blurb}</p>
-              <ul>
-                {p.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+export function GET() {
+  return sitePage({
+    path: "/platforms",
+    title: 'Platforms',
+    description: 'Shopify, Wix, Squarespace, WordPress, WooCommerce and fully custom development.',
+    main: `${heading("Platforms", "Built on whatever<br><em>your business runs on.</em>", "Each platform has its own workflow, from discovery to after launch.")}
+<section class="wrap tiles">${PLATFORMS.map((p) => `<article class="tile rv"><p class="tag">[ ${p.tag} ]</p><h2>${p.name}</h2><p>${p.blurb}</p><ul>${p.points.map((x) => `<li>${x}</li>`).join("")}</ul></article>`).join("")}</section>
+${quoteForm()}`,
+  });
 }

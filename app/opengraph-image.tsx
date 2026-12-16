@@ -57,7 +57,7 @@ export default async function OpengraphImage() {
             We Build Digital Experiences
           </div>
           <div style={{ fontSize: 26, color: "#b9bdc9", maxWidth: 780, lineHeight: 1.5 }}>
-            White-label web, app, design &amp; AI-integration partner for agencies that don&apos;t build in-house.
+            Web, app, design &amp; AI-integration agency for businesses. White label for agencies too.
           </div>
         </div>
 

@@ -42,7 +42,7 @@ const isle = (() => {
   document.addEventListener('pointerdown', e => { if (!el.contains(e.target) && state !== 'note' && state !== rest()) set(rest()); });
 
   // What section is on screen, and how far down the page we are
-  const marks = [['#top', 'CoreNovaIT'], ['#about', 'About'], ['#services', 'Services'], ['#works', 'Work'], ['#process', 'Process'], ['#white-label', 'White Label'], ['#testimonials', 'Testimonials'], ['#faq', 'FAQ'], ['#quote', 'Get a quote'], ['#contact', 'Contact']].map(([s, n]) => [$(s), n]);
+  const marks = [['#top', 'CoreNovaIT'], ['#about', 'About'], ['#services', 'Services'], ['#works', 'Work'], ['#process', 'Process'], ['#white-label', 'White Label'], ['#testimonials', 'Testimonials'], ['#faq', 'FAQ'], ['#quote', 'Get a quote'], ['#contact', 'Contact']].map(([s, n]) => [$(s), n]).filter(([m]) => m);
   const now = $('#now'), ring = $('#ring');
   let lastY = scrollY;
   function scrolled() {
@@ -68,8 +68,8 @@ const isle = (() => {
 const star = '<svg class="star"><use href="#star"/></svg>';
 const fill = (el, words) => { el.innerHTML = words.map(w => `<span>${w}</span>${star}`).join('').repeat(words.length > 3 ? 4 : 6); };
 const [m1, m2] = $$('[data-mq]');
-fill(m1, ['Our services']);
-fill(m2, ['AI', 'Websites', 'Apps', 'CRMs', 'SaaS', 'Motion', 'Design', 'SEO']);
+if (m1) fill(m1, ['Our services']);
+if (m2) fill(m2, ['AI', 'Websites', 'Apps', 'CRMs', 'SaaS', 'Motion', 'Design', 'SEO']);
 
 // Text that lights up word by word as you scroll
 const says = $$('.say').map(el => {
@@ -81,7 +81,7 @@ const says = $$('.say').map(el => {
 // Project cards: the "View" circle follows the cursor
 if (fine) $$('.work').forEach(card => {
   const dot = card.querySelector('.view');
-  const move = e => { const r = card.getBoundingClientRect(); dot.style.translate = `${e.clientX - r.left}px ${e.clientY - r.top}px`; };
+  const move = e => { const r = card.getBoundingClientRect(); const z = document.documentElement.currentCSSZoom || 1; dot.style.translate = `${(e.clientX - r.left) / z}px ${(e.clientY - r.top) / z}px`; };
   card.addEventListener('pointerenter', move);
   card.addEventListener('pointermove', move);
 });
@@ -104,7 +104,7 @@ $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
 }));
 
 // Send the enquiry to the site's contact API
-$('#form').addEventListener('submit', async e => {
+$('#form')?.addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, sent = $('#sent'), button = form.querySelector('[type=submit]');
   const d = new FormData(form), val = k => String(d.get(k) || '').trim();
@@ -129,6 +129,17 @@ $('#form').addEventListener('submit', async e => {
   }
   button.disabled = false;
 });
+
+// Filter buttons on the case studies and blog pages
+$$('[data-filter]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-filter]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  $$('[data-cat]').forEach(c => { c.hidden = b.dataset.filter !== 'All' && c.dataset.cat !== b.dataset.filter; });
+}));
+
+// Links such as /contact?interest=Web+apps or ?email=... fill the form in
+const asked = new URLSearchParams(location.search);
+$$('#form [name=interest]').forEach(i => { if (i.value === asked.get('interest')) i.checked = true; });
+if (asked.get('email') && $('#form [name=email]')) $('#form [name=email]').value = asked.get('email');
 
 // Reveal sections as they enter
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -163,7 +174,7 @@ addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.
   const y = scrollY, vh = innerHeight;
   v += (Math.max(-60, Math.min(60, y - last)) - v) * .12; last = y;
   cx += (mx - cx) * .06; cy += (my - cy) * .06;
-  if (y < vh * 1.2) {
+  if (hero && y < vh * 1.2) {
     hero.style.transform = `translate3d(${cx * -26}px,${y * .16 + cy * -16}px,0) scale(${1 + y * .00012})`;
     copy.style.transform = `translate(${cx * 34}px,${cy * 24 + y * .1}px) rotate(${y * .06}deg)`;
   }

@@ -1,0 +1,33 @@
+import { CASE_STUDIES, type CaseStudy } from "@/content/case-studies";
+import { between, esc, home } from "@/lib/site";
+
+// Pieces shared by the inner pages
+
+export const heading = (tag: string, title: string, lead = "") => `
+<section class="wrap ph-head">
+  <p class="tag rv">[ ${tag} ]</p>
+  <h1 class="ph-title rv">${title}</h1>
+  ${lead ? `<p class="lead rv">${lead}</p>` : ""}
+</section>`;
+
+export const filters = (names: readonly string[]) => `
+<div class="filters" role="group" aria-label="Filter">
+  ${["All", ...names].map((n, i) => `<button type="button" data-filter="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("")}
+</div>`;
+
+const card = (c: CaseStudy) => `
+<article class="case rv" data-cat="${esc(c.category)}">
+  <div class="case-pic">
+    <img loading="lazy" decoding="async" src="${esc(c.image)}" alt="${esc(c.alt)}">
+    <p class="case-tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+  </div>
+  <h2>${esc(c.title)}</h2>
+</article>`;
+
+export const cases = (items: CaseStudy[] = CASE_STUDIES) => `<div class="cases">${items.map(card).join("")}</div>`;
+
+// The quote form and the testimonial are the ones on the home page,
+// without the home page's section numbers ("[ 08 — Contact ]" becomes "[ Contact ]")
+const section = (start: string) => between(home(), start, "</section>").replace(/\[ \d+ — /g, "[ ");
+export const quoteForm = () => section('<section class="wrap quote" id="quote">');
+export const testimonial = () => section('<section class="wrap test two" id="testimonials">');
