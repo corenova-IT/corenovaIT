@@ -42,10 +42,10 @@ export default function Footer() {
         <div className="foot-wordmark">
           <Link className="brand" href="/">
             <img
-              src="/brand/logo-full-black.svg"
+              src="/home/assets/logo-v5.png"
               alt="CoreNovaIT"
-              width={428}
-              height={76}
+              width={300}
+              height={45}
             />
           </Link>
           <p>Build. Design. Grow. Automate. A white-label partner for agencies that don&apos;t build in-house.</p>

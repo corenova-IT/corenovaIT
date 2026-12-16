@@ -7,30 +7,7 @@ import CursorTrail from "@/components/CursorTrail";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import "./globals.css";
 
-// Self-hosted (latin subset, from @fontsource 5.3.0; licences in app/fonts) so builds never
-// need to reach Google Fonts. Same weights and CSS variables as before.
-const display = localFont({
-  src: [
-    { path: "./fonts/bricolage-grotesque-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/bricolage-grotesque-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/bricolage-grotesque-latin-700-normal.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-display",
-  display: "swap",
-  fallback: ["system-ui", "Arial", "sans-serif"],
-});
-
-const body = localFont({
-  src: [
-    { path: "./fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
-  ],
-  variable: "--font-body",
-  display: "swap",
-  fallback: ["system-ui", "Arial", "sans-serif"],
-});
-
+// Headings and body text use the same Google Fonts as the home page (public/home/).
 const mono = localFont({
   src: [
     { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
@@ -66,8 +43,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+            { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
@@ -134,9 +110,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${mono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&display=swap" />
+      </head>
       <body>
         {/* Sets data-theme before paint so a saved light-mode choice
             doesn't flash the dark default first. Keep in sync with

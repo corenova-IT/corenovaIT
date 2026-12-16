@@ -1,7 +1,7 @@
 const COL_A = [
-  { tint: "#d63838", label: "Shopify build" },
+  { tint: "#a8f800", label: "Shopify build" },
   { tint: "#4a90d9", label: "SaaS dashboard" },
-  { tint: "#d63838", label: "Shopify build" },
+  { tint: "#a8f800", label: "Shopify build" },
   { tint: "#4a90d9", label: "SaaS dashboard" },
 ];
 

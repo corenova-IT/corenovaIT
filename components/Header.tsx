@@ -24,20 +24,7 @@ export default function Header() {
     <header>
       <nav className="nav">
         <Link className="brand" href="/" onClick={() => setOpen(false)}>
-          <img
-            className="brand-logo-dark"
-            src="/brand/logo-full-white.svg"
-            alt="CoreNovaIT"
-            width={158}
-            height={28}
-          />
-          <img
-            className="brand-logo-light"
-            src="/brand/logo-full-black.svg"
-            alt="CoreNovaIT"
-            width={158}
-            height={28}
-          />
+          <img src="/home/assets/logo-v5.png" alt="CoreNovaIT" />
         </Link>
 
         <div className="navlinks">

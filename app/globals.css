@@ -7,61 +7,59 @@
    below; a blocking inline script in app/layout.tsx applies a saved
    choice before first paint so there's no flash. */
 :root {
-  --void: #0b0d12;
-  --void-2: #12141b;
-  --void-3: #181b24;
-  --ink: #f2efe8;
-  --ink-soft: #b9bdc9;
-  --steel: #8b93a4;
-  --line: #262a35;
-  /* Brand red sampled from the logo's flat "IT" letters (#AF2524), shifted
-     lighter on the dark theme so it stays legible: --accent is for fills
-     (white text on it is 4.7:1), --accent-text for red text/icons/focus
-     rings drawn straight on the page background (4.8:1). */
-  --accent: #d63838;
-  --accent-text: #db4d4d;
-  --accent-soft: #d6383824;
-  --accent-ink: #ffffff;
+  --void: #010101;
+  --void-2: #0e0e0c;
+  --void-3: #161613;
+  --ink: #fffbf1;
+  --ink-soft: #c9c5b6;
+  --steel: #96927f;
+  --line: #2a2a24;
+  /* Brand green. --accent is for fills (dark text on it); --accent-text for
+     green text, icons and focus rings drawn straight on the page. */
+  --accent: #a8f800;
+  --accent-text: #b9fb0a;
+  --accent-soft: #a8f80024;
+  --accent-ink: #0e0e0c;
   /* form messages: success green and error red, each at least 9.8:1 / 5.9:1 on the dark surfaces */
   --success-text: #4ade80;
   --danger-text: #f07070;
-  --header-surface: rgba(18, 20, 27, 0.58);
-  --header-border: rgba(255, 255, 255, 0.08);
+  --header-surface: rgba(1, 1, 1, 0.86);
+  --header-border: rgba(255, 255, 255, 0.12);
   --header-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-  --header-cta-bg: #f6f5ef;
-  --header-cta-text: #181713;
-  --footer-bg: #f5f1ea;
-  --footer-ink: #15171d;
-  --footer-muted: #55596a;
-  --footer-line: rgba(21, 23, 29, 0.12);
-  --footer-accent: #af2524;
+  --header-cta-bg: #a8f800;
+  --header-cta-text: #0e0e0c;
+  --footer-bg: #010101;
+  --footer-ink: #fffbf1;
+  --footer-muted: #b5b1a1;
+  --footer-line: rgba(255, 251, 241, 0.14);
+  --footer-accent: #a8f800;
 }
 
 :root[data-theme="light"] {
-  --void: #f5f1ea;
+  --void: #fffbf1;
   --void-2: #ffffff;
-  --void-3: #ece6d9;
-  --ink: #15171d;
-  --ink-soft: #4a4d57;
-  --steel: #6c7488;
-  --line: #ddd5c4;
-  --accent: #af2524;
-  --accent-text: #af2524;
-  --accent-soft: #af252419;
-  --accent-ink: #ffffff;
+  --void-3: #fffadc;
+  --ink: #0e0e0c;
+  --ink-soft: #3d3b2e;
+  --steel: #57543f;
+  --line: #d9d3ae;
+  --accent: #a8f800;
+  --accent-text: #3f6212;
+  --accent-soft: #3f621214;
+  --accent-ink: #0e0e0c;
   /* at least 5.7:1 / 5.2:1 on the light surfaces (cream, white and beige) */
   --success-text: #166534;
   --danger-text: #b42318;
-  --header-surface: rgba(246, 245, 239, 0.66);
-  --header-border: rgba(24, 23, 19, 0.08);
+  --header-surface: rgba(1, 1, 1, 0.86);
+  --header-border: rgba(255, 255, 255, 0.12);
   --header-shadow: 0 12px 30px rgba(24, 23, 19, 0.1);
-  --header-cta-bg: #181713;
-  --header-cta-text: #ffffff;
-  --footer-bg: #ffffff;
-  --footer-ink: #15171d;
-  --footer-muted: #55596a;
-  --footer-line: rgba(21, 23, 29, 0.12);
-  --footer-accent: #af2524;
+  --header-cta-bg: #a8f800;
+  --header-cta-text: #0e0e0c;
+  --footer-bg: #010101;
+  --footer-ink: #fffbf1;
+  --footer-muted: #b5b1a1;
+  --footer-line: rgba(255, 251, 241, 0.14);
+  --footer-accent: #a8f800;
 }
 
 * {
@@ -81,7 +79,7 @@ body {
 }
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -793,7 +791,7 @@ header {
 }
 .ledger-title {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: 19px;
 }
 .ledger-desc {
@@ -950,7 +948,7 @@ summary {
   align-items: center;
   gap: 20px;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(16px, 2vw, 19px);
 }
 summary::-webkit-details-marker {
@@ -1977,7 +1975,7 @@ footer {
   margin: 26px auto 0;
   max-width: 800px;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(22px, 3.6vw, 36px);
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -2022,7 +2020,7 @@ footer {
 }
 .stat-number {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(38px, 5vw, 56px);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -2159,5 +2157,39 @@ footer {
     background: var(--void-2);
     border: 1px solid var(--line);
     border-radius: 100px;
+  }
+}
+
+/* ---------- green brand ---------- */
+:root {
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Inter Tight", system-ui, Arial, sans-serif;
+}
+h1,
+h2 {
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+h3 {
+  letter-spacing: 0.01em;
+}
+/* the menu bar stays black in both themes, like on the home page */
+.nav {
+  --ink: #fffbf1;
+  --ink-soft: #e4e0d2;
+  --line: rgba(255, 255, 255, 0.16);
+  --accent-text: #a8f800;
+  color: var(--ink);
+}
+.brand img {
+  height: 30px;
+}
+@media (max-width: 560px) {
+  .nav {
+    padding-left: 16px;
+    gap: 8px;
+  }
+  .brand img {
+    height: 19px;
   }
 }
