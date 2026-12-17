@@ -419,3 +419,9 @@ legend{font-size:clamp(18px,1.4vw,22px);font-weight:700;margin-bottom:14px}
 video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .photo .ph,.ph2{background:#010101 url(assets/footer-bg.jpg) center/cover}
 .c2 .vid{background:#06141a url(assets/product-video.jpg) center/cover}
+
+/* social links in the footer */
+.socials{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:0}
+.socials a{width:52px;height:52px;border:1px solid rgba(255,250,220,.4);border-radius:50%;display:grid;place-items:center;color:#fffadc;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.socials svg{width:22px;height:22px;fill:currentColor}
+.socials a:hover,.socials a:focus-visible{background:var(--lime);border-color:var(--lime);color:#0e0e0c;transform:translateY(-3px)}
