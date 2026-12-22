@@ -425,3 +425,13 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .socials a{width:52px;height:52px;border:1px solid rgba(255,250,220,.4);border-radius:50%;display:grid;place-items:center;color:#fffadc;transition:background .25s,color .25s,border-color .25s,transform .25s}
 .socials svg{width:22px;height:22px;fill:currentColor}
 .socials a:hover,.socials a:focus-visible{background:var(--lime);border-color:var(--lime);color:#0e0e0c;transform:translateY(-3px)}
+
+/* top bar: logo, links and button share one cap height and one centre line */
+@media(min-width:901px){
+  .bar-row{align-items:center}
+  .bar-row .home{display:flex;align-items:center;line-height:0}
+  .bar-row .home img{width:clamp(140px,11vw,156px);height:auto;display:block}
+  .bar-row ul{font-size:18px;align-items:center}
+  .bar-row li>*{line-height:1;padding-top:11px;padding-bottom:11px}
+  .bar-row .pill{font-size:18px;line-height:1;padding:14px 24px}
+}
