@@ -435,3 +435,15 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
   .bar-row li>*{line-height:1;padding-top:11px;padding-bottom:11px}
   .bar-row .pill{font-size:18px;line-height:1;padding:14px 24px}
 }
+
+/* home banner showreel: picture behind the headline, darkened so the words stay readable, with its own sound button */
+.hero .photo .ph{background:#010101 url(assets/showreel.jpg) center/cover}
+.hero .photo::after{display:none}
+.hero-snd{right:var(--pad);bottom:clamp(104px,9vw,132px);z-index:3;width:56px;height:56px;box-shadow:0 0 0 1px rgba(1,1,1,.2),0 8px 24px rgba(0,0,0,.35);transition:transform .25s}
+.hero-snd:hover{transform:scale(1.08)}
+.hero-snd:focus-visible{outline:2px solid #fffadc;outline-offset:3px}
+@media(max-width:900px){.hero-snd{bottom:clamp(36px,4vw,64px);width:50px;height:50px}}
+
+/* soft shadow keeps the banner words readable over the bright video */
+.hero .hero-foot h1,.hero .hero-foot .tag,.hero .intro{text-shadow:0 2px 6px rgba(1,1,1,.55),0 0 28px rgba(1,1,1,.5),0 0 64px rgba(1,1,1,.35)}
+.hero .hero-foot .pill{box-shadow:0 6px 22px rgba(1,1,1,.35)}
