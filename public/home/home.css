@@ -447,3 +447,18 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 /* soft shadow keeps the banner words readable over the bright video */
 .hero .hero-foot h1,.hero .hero-foot .tag,.hero .intro{text-shadow:0 2px 6px rgba(1,1,1,.55),0 0 28px rgba(1,1,1,.5),0 0 64px rgba(1,1,1,.35)}
 .hero .hero-foot .pill{box-shadow:0 6px 22px rgba(1,1,1,.35)}
+
+/* headline glow as a filter: a text-shadow gets cut into a box by the line wrappers */
+.hero .hero-foot h1{text-shadow:none;filter:drop-shadow(0 2px 5px rgba(1,1,1,.5)) drop-shadow(0 0 22px rgba(1,1,1,.4))}
+
+/* phones: show the whole 16:9 reel at full width (no crop, no stretch) and put the words under it */
+@media(max-width:900px){
+  .hero{padding-top:calc(88px + (100vw - 20px) * .5625 + 18px);background:#010101}
+  .hero .photo{inset:76px 10px auto 10px;height:calc((100vw - 20px) * .5625);border-radius:18px;z-index:0}
+  .hero .photo .ph{inset:0;transform:none!important}
+  .hero .photo .ph video{object-fit:cover}
+  .hero-snd{top:calc(76px + (100vw - 20px) * .5625 - 56px);bottom:auto;right:20px;width:44px;height:44px}
+  .hero .hero-foot h1{filter:none}
+  .hero .hero-foot .tag,.hero .intro{text-shadow:none}
+  .hero .hero-mid{margin-top:0}
+}
