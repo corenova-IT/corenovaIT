@@ -222,5 +222,16 @@ document.querySelectorAll('video').forEach(v => {
   if (!v.paused) on();
   seen.observe(v);
 });
+// Portfolio films start downloading about a screen and a half before they are reached,
+// except for visitors who have asked their phone to save data
+const early = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (!e.isIntersecting || still.matches || navigator.connection?.saveData) return;
+  early.unobserve(v);
+  v.preload = 'auto';
+  // load() would cancel a film that has already been told to play
+  if (!shown.has(v) && !v.readyState) v.load();
+}), { rootMargin: '150% 0px' });
+document.querySelectorAll('.pic.film video').forEach(v => early.observe(v));
 // Phones that block autoplay (battery or data saver) allow it after the first touch
 ['touchend', 'click'].forEach(t => addEventListener(t, () => shown.forEach(v => { if (v.paused) play(v); }), { passive: true }));
