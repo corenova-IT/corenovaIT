@@ -484,3 +484,13 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .logo-track img{transition:filter .25s}
 .logo-track a:is(:hover,:focus-visible) img{filter:none}
 .logo-track a:is(:hover,:focus-visible):has(img.lg-inv:not(.ico))::before{opacity:1}
+
+/* the typed box behind the "Custom" choice */
+#form .pick input.own{display:none;position:static;opacity:1;pointer-events:auto;flex:0 0 100%;max-width:560px}
+#form .pick:has(.own-on:checked) input.own{display:block}
+
+/* registered companies in the footer */
+.offices{display:flex;flex-wrap:wrap;gap:28px clamp(40px,6vw,96px);margin-top:clamp(36px,4vw,60px)}
+.offices address{font-style:normal;font-size:clamp(14px,1.1vw,18px);line-height:1.6}
+.offices b{display:block;margin-bottom:6px;color:var(--lime);font-weight:700}
+.offices + .legal{margin-top:clamp(36px,4vw,60px)}

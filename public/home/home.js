@@ -103,12 +103,15 @@ $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
   if (box) { box.checked = true; isle.note(`${box.value} added to your enquiry`); }
 }));
 
+// "Custom" opens a box to type in; put the cursor there
+$$('#form .own-on').forEach(c => c.addEventListener('change', () => { if (c.checked) c.closest('.pick').querySelector('.own').focus({ preventScroll: true }); }));
+
 // Send the enquiry to the site's contact API
 $('#form')?.addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, sent = $('#sent'), button = form.querySelector('[type=submit]');
   const d = new FormData(form), val = k => String(d.get(k) || '').trim();
-  const extra = [['Phone', val('phone')], ['Role', val('role')], ['Heard about us', val('source')], ['Budget', val('budget')]]
+  const extra = [['Phone', val('phone')], ['Role', val('role')], ['Heard about us', val('source')], ['Budget', val('budget') === 'Custom' ? val('budget_own') || 'Custom' : val('budget')]]
     .filter(x => x[1]).map(x => x.join(': '));
   button.disabled = true;
   sent.className = 'sent';
@@ -117,7 +120,7 @@ $('#form')?.addEventListener('submit', async e => {
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: val('name'), email: val('email'), company: val('company'), service: d.getAll('interest').join(', '), details: [val('message'), extra.join('\n')].filter(Boolean).join('\n\n') })
+      body: JSON.stringify({ name: val('name'), email: val('email'), company: val('company'), service: d.getAll('interest').map(x => x === 'Custom' ? val('interest_own') || 'Custom' : x).join(', '), details: [val('message'), extra.join('\n')].filter(Boolean).join('\n\n') })
     });
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || !data.success) throw new Error((data && data.message) || '');
