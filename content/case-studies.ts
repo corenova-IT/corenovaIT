@@ -13,6 +13,34 @@ export type CaseStudy = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    title: "Vista Social",
+    category: "Design & Motion",
+    tags: ["Motion graphics"],
+    image: "/work/vista-social.jpg",
+    alt: "Vista Social",
+  },
+  {
+    title: "ZenMarket",
+    category: "Design & Motion",
+    tags: ["Motion graphics"],
+    image: "/work/zenmarket.jpg",
+    alt: "ZenMarket",
+  },
+  {
+    title: "TedOps AI",
+    category: "Design & Motion",
+    tags: ["Motion graphics"],
+    image: "/work/tedops.jpg",
+    alt: "TedOps AI",
+  },
+  {
+    title: "SpeedNetRDC",
+    category: "Apps & AI",
+    tags: ["Web app", "Digital marketing", "IT management"],
+    image: "/work/speednetrdc.jpg",
+    alt: "SpeedNetRDC",
+  },
+  {
     title: "Online Stores",
     category: "Websites",
     tags: ["Websites", "Shopify"],
