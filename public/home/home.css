@@ -502,3 +502,7 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .sv .pic.film.webapps{background-image:url(assets/web-apps.jpg)}
 .sv .pic.film.crm{background-image:url(assets/crm.jpg)}
 .sv .pic.film.design{background-image:url(assets/graphic-design.jpg)}
+.sv .pic.film.web-dev{background-image:url(assets/web-dev.jpg)}
+.sv .pic.film.saas{background-image:url(assets/saas.jpg)}
+.sv .pic.film.ai{background-image:url(assets/ai-services.jpg)}
+.sv .pic.film.seo{background-image:url(assets/seo-marketing.jpg)}
