@@ -454,23 +454,23 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 /* phones: the vertical cut of the reel fills the banner, as before */
 @media(max-width:900px){.hero .photo .ph{background-image:url(assets/showreel-p.jpg)}.hero .photo .ph video{object-fit:cover;object-position:50% 50%}}
 
-/* client logos: a dark band with a slow moving row, pauses under the cursor */
-.clients{margin-top:clamp(36px,4.5vw,72px);padding:clamp(36px,4.5vw,68px) 0;background:#0e0e0c;color:#fffadc;text-align:center;overflow:hidden}
+/* client logos: dark logos on the page cream in a slow moving row, pauses under the cursor */
+.clients{margin-top:clamp(36px,4.5vw,72px);padding:clamp(12px,1.5vw,24px) 0 0;text-align:center;overflow:hidden}
 .clients .h2{padding:0 16px}
-.clients .h2 em{color:var(--lime)}
+.clients .h2 em{color:#5c8a00}
 .logo-run{margin-top:clamp(24px,2.8vw,40px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .logo-track{display:flex;width:max-content;animation:logo-run 56s linear infinite}
 .logo-run:hover .logo-track,.logo-run:focus-within .logo-track{animation-play-state:paused}
 @keyframes logo-run{to{transform:translateX(-50%)}}
 .logo-track ul{list-style:none;display:flex;align-items:center;gap:clamp(40px,4.4vw,68px);margin:0;padding:0 clamp(40px,4.4vw,68px) 0 0}
 .logo-track li{flex:none}
-.logo-track a{display:flex;align-items:center;gap:8px;height:48px;color:#fffadc;opacity:.85;transition:opacity .25s;white-space:nowrap}
+.logo-track a{display:flex;align-items:center;gap:8px;height:48px;color:#0e0e0c;opacity:.85;transition:opacity .25s;white-space:nowrap}
 .logo-track a:hover,.logo-track a:focus-visible{opacity:1}
 .logo-track img{height:26px;width:auto;display:block}
 .logo-track img.tall{height:36px}
 .logo-track img.ico{height:24px}
-.logo-track img.lg-inv{filter:brightness(0) invert(1)}
-.logo-track img.lg-grey{filter:grayscale(1) brightness(1.5)}
+.logo-track img.lg-inv{filter:brightness(0)}
+.logo-track img.lg-grey{filter:invert(1) grayscale(1) brightness(.6)}
 .logo-track b{font-size:19px;font-weight:700;letter-spacing:.01em}
 @media(max-width:900px){.logo-track{animation-duration:44s}.logo-track img{height:22px}.logo-track img.tall{height:30px}.logo-track img.ico{height:22px}.logo-track b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.logo-run{-webkit-mask-image:none;mask-image:none}.logo-track{animation:none;width:auto;justify-content:center}.logo-track ul{flex-wrap:wrap;justify-content:center;gap:28px 48px;padding:0 16px}.logo-track ul[aria-hidden]{display:none}}
@@ -478,12 +478,12 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .logo-track img[src*="ihg"]{height:25px}
 .logo-track img[src*="zenmarket"]{height:28px}
 @media(max-width:900px){.logo-track img[src*="ihg"]{height:21px}.logo-track img[src*="zenmarket"]{height:23px}}
-/* hover shows each logo in its own colours; dark-ink logos get a white plate so they stay visible */
+/* hover shows each logo in its own colours; logos with white lettering get a dark plate so they stay visible */
 .logo-track a{position:relative;isolation:isolate}
-.logo-track a::before{content:"";position:absolute;inset:0 -16px;border-radius:12px;background:#fff;opacity:0;z-index:-1;transition:opacity .25s}
+.logo-track a::before{content:"";position:absolute;inset:0 -16px;border-radius:12px;background:#0e0e0c;opacity:0;z-index:-1;transition:opacity .25s}
 .logo-track img{transition:filter .25s}
 .logo-track a:is(:hover,:focus-visible) img{filter:none}
-.logo-track a:is(:hover,:focus-visible):has(img.lg-inv:not(.ico))::before{opacity:1}
+.logo-track a:is(:hover,:focus-visible):has(img.lg-grey:not(.ico))::before{opacity:1}
 
 /* the typed box behind the "Custom" choice */
 #form .pick input.own{display:none;position:static;opacity:1;pointer-events:auto;flex:0 0 100%;max-width:560px}
