@@ -182,17 +182,24 @@ addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.
     copy.style.transform = `translate(${cx * 34}px,${cy * 24 + y * .1}px) rotate(${y * .06}deg)`;
   }
   rot += .35 + Math.abs(v) * .25;
-  bands.forEach(b => {
+  // read every position first and only then write, so the page is laid out once per frame
+  const seenAt = r => r.bottom > -100 && r.top < vh + 100;
+  const br = bands.map(b => b.el.parentNode.getBoundingClientRect());
+  const f = ph2.parentNode.getBoundingClientRect();
+  const sr = says.map(s => s.el.getBoundingClientRect());
+  bands.forEach((b, k) => {
     b.x += b.s * (1.1 + Math.abs(v) * .35);
     if (b.w) b.x = ((b.x % b.w) - b.w) % b.w;
+    if (!seenAt(br[k])) return;
     b.el.style.transform = `translate3d(${b.x}px,0,0)`;
     b.st.forEach(s => { s.style.transform = `rotate(${rot * Math.sign(b.s)}deg)`; });
   });
-  const f = ph2.parentNode.getBoundingClientRect();
-  if (f.top < vh) ph2.style.transform = `scale(1.12) translateY(${f.top / vh * -4}%)`;
-  says.forEach(s => {
-    const r = s.el.getBoundingClientRect();
-    const n = Math.max(s.n, Math.round((vh * .78 - r.top) / (vh * .28 + r.height) * s.w.length));
+  if (seenAt(f)) ph2.style.transform = `scale(1.12) translateY(${f.top / vh * -4}%)`;
+  says.forEach((s, k) => {
+    const r = sr[k];
+    const n = Math.max(s.n, Math.min(s.w.length, Math.round((vh * .78 - r.top) / (vh * .28 + r.height) * s.w.length)));
+    if (n === s.lit) return;
+    s.lit = n;
     s.w.forEach((w, i) => w.classList.toggle('on', i < n));
   });
   requestAnimationFrame(loop);
@@ -204,24 +211,56 @@ document.querySelectorAll('.snd').forEach(b => b.addEventListener('click', () =>
   v.muted = !v.muted;
   b.setAttribute('aria-pressed', !v.muted);
   b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
-  if (v.paused) v.play().catch(() => {});
+  only(v);
   if (b.matches(':focus:not(:focus-visible)')) b.blur();
 }));
-// play each background video only while it is on screen
+// Only one video plays at a time: the one nearest the middle of the screen.
+// It is chosen once scrolling pauses, because starting videos mid-scroll makes the page stutter.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const shown = new Set();
+const videos = [...document.querySelectorAll('video')];
 const play = v => v.play().catch(() => {});
-const seen = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting && !still.matches) { shown.add(e.target); play(e.target); }
-  else { shown.delete(e.target); e.target.pause(); }
-}), { rootMargin: '200px' });
-document.querySelectorAll('video').forEach(v => {
+function only(best) {
+  shown.clear();
+  videos.forEach(v => { if (v !== best) v.pause(); });
+  if (!best) return;
+  shown.add(best);
+  if (best.paused) play(best);
+}
+function pick() {
+  let best = null, nearest = Infinity;
+  if (!still.matches) videos.forEach(v => {
+    const r = v.getBoundingClientRect();
+    const visible = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    // at least half of it (or half the screen, for tall ones) has to be in view
+    if (!r.width || visible < Math.min(r.height, innerHeight) * .5) return;
+    const off = Math.abs((r.top + r.bottom) / 2 - innerHeight / 2);
+    if (off < nearest) { nearest = off; best = v; }
+  });
+  only(best);
+}
+let waiting = 0;
+const later = () => { clearTimeout(waiting); waiting = setTimeout(pick, 160); };
+addEventListener('scroll', later, { passive: true });
+addEventListener('resize', later);
+// a video that has left the screen stops at once
+const gone = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) { shown.delete(e.target); e.target.pause(); }
+}));
+videos.forEach(v => {
   // a video stays hidden behind its still picture until it really plays, so phones never show a play button
-  const on = () => v.classList.add('on');
-  v.addEventListener('playing', on);
-  if (!v.paused) on();
-  seen.observe(v);
+  v.addEventListener('playing', () => v.classList.add('on'));
+  gone.observe(v);
 });
+pick();
+addEventListener('load', pick);
+// Each card gets its cover picture shortly before it is reached, also for visitors who see no motion
+const covers = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  covers.unobserve(e.target);
+  e.target.classList.add('near');
+}), { rootMargin: '100% 0px' });
+document.querySelectorAll('.pic.film').forEach(p => covers.observe(p));
 // Portfolio films start downloading about a screen and a half before they are reached,
 // except for visitors who have asked their phone to save data
 const early = new IntersectionObserver(es => es.forEach(e => {

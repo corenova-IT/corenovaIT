@@ -496,13 +496,15 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .offices + .legal{margin-top:clamp(36px,4vw,60px)}
 
 /* portfolio film in a service row: the film's own shape, so nothing is cut off */
-.sv .pic.film{aspect-ratio:16/9;overflow:hidden;background:#0e0e0c url(assets/custom-web.jpg) center/cover}
+.sv .pic.film{aspect-ratio:16/9;overflow:hidden;background:#0e0e0c center/cover}
+/* cover pictures are fetched only when the card is nearly in view (home.js adds .near) */
+.sv .pic.film.near{background-image:url(assets/custom-web.jpg)}
 .sv .pic.film video{width:100%;height:100%;object-fit:cover;display:block}
-.sv .pic.film.mobile{background-image:url(assets/mobile-apps.jpg)}
-.sv .pic.film.webapps{background-image:url(assets/web-apps.jpg)}
-.sv .pic.film.crm{background-image:url(assets/crm.jpg)}
-.sv .pic.film.design{background-image:url(assets/graphic-design.jpg)}
-.sv .pic.film.web-dev{background-image:url(assets/web-dev.jpg)}
-.sv .pic.film.saas{background-image:url(assets/saas.jpg)}
-.sv .pic.film.ai{background-image:url(assets/ai-services.jpg)}
-.sv .pic.film.seo{background-image:url(assets/seo-marketing.jpg)}
+.sv .pic.film.mobile.near{background-image:url(assets/mobile-apps.jpg)}
+.sv .pic.film.webapps.near{background-image:url(assets/web-apps.jpg)}
+.sv .pic.film.crm.near{background-image:url(assets/crm.jpg)}
+.sv .pic.film.design.near{background-image:url(assets/graphic-design.jpg)}
+.sv .pic.film.web-dev.near{background-image:url(assets/web-dev.jpg)}
+.sv .pic.film.saas.near{background-image:url(assets/saas.jpg)}
+.sv .pic.film.ai.near{background-image:url(assets/ai-services.jpg)}
+.sv .pic.film.seo.near{background-image:url(assets/seo-marketing.jpg)}
