@@ -6,6 +6,12 @@ import path from "node:path";
 
 export const SITE_URL = "https://corenovait.com.au";
 
+// The company details search engines and AI assistants read, kept in the home page only
+export const organization = (): Record<string, unknown> => {
+  const json = between(home(), '<script type="application/ld+json">', "</script>", false).replace(/^<script[^>]*>/, "");
+  return JSON.parse(json)["@graph"].find((n: { "@type": string }) => n["@type"] === "Organization");
+};
+
 export const home = () => readFileSync(path.join(process.cwd(), "public", "home", "index.html"), "utf8");
 
 export function between(html: string, start: string, end: string, keepEnd = true): string {
@@ -67,7 +73,10 @@ export function sitePage({ path: url, title, description, main }: Page): Respons
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(fullTitle)}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(description)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE_URL}${url}`)
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, "")
+    .replace(
+      /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+      () => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...organization() }).replace(/</g, "\\u003c")}</script>`
+    )
     .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=3">`);
 
   const menu = relink(between(source, '<svg width="0"', "</nav>"), hasForm).replace(

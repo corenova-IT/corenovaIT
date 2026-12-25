@@ -17,7 +17,7 @@ const related = (post: Post) =>
 
 const schema = (post: Post) => {
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const org = { "@type": "Organization", name: "CoreNovaIT", url: `${SITE_URL}/`, logo: `${SITE_URL}/home/assets/mark-v5.png` };
+  const org = { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "CoreNovaIT", url: `${SITE_URL}/` };
   const data = {
     "@context": "https://schema.org",
     "@graph": [
