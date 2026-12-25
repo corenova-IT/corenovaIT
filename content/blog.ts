@@ -1,14 +1,165 @@
-// Articles shown on /blog. To publish one, add an entry to the top of this list:
-// it appears on /blog and gets its own page at /blog/<slug>.
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+// Articles shown on /blog, newest first. To publish one, add an entry here and put
+// its text in content/posts/<slug>.md (lib/markdown.ts lists what the text can use).
+// It then appears on /blog, at /blog/<slug> and in the sitemap.
 
 export type Post = {
-  slug: string; // used in the address, e.g. "choosing-a-website-platform"
+  slug: string; // used in the address, e.g. "stripe-fees-australia"
   title: string;
+  seoTitle?: string; // shorter title for Google, when the main one is long
   date: string; // YYYY-MM-DD
-  category: string; // used by the filter buttons, e.g. "Technology"
-  summary: string;
-  body: string[]; // one string per paragraph
-  image?: string; // e.g. "/blog/my-picture.jpg", placed in public/blog/
+  updated?: string; // set this when the facts are checked again
+  category: string; // used by the filter buttons
+  summary: string; // under the title, on the cards and in Google (about 155 characters)
+  image: string;
+  alt: string;
+  credit?: { name: string; url: string }; // for stock photos
+  ask: { title: string; text: string; interest: string }; // interest: a tick box on the enquiry form
 };
 
-export const POSTS: Post[] = [];
+const pic = (name: string) => `/home/assets/${name}.jpg`;
+
+export const POSTS: Post[] = [
+  {
+    slug: "stripe-fees-australia",
+    title: "Stripe fees in Australia: what you really pay",
+    seoTitle: "Stripe Fees Australia 2026: Rates and Examples",
+    date: "2026-12-25",
+    category: "Payments",
+    summary: "Stripe charges 1.65% + 30c on Australian cards. See every fee, what it costs on real sales, and how to pay less.",
+    image: "/blog/stripe-fees.jpg",
+    alt: "Stripe logo above the Visa, Mastercard, Apple Pay and Google Pay logos",
+    ask: { title: "Need Stripe on your website?", text: "We connect payment systems to custom websites, stores and apps, and test the refunds and failures as well as the sales.", interest: "Custom-built websites" },
+  },
+  {
+    slug: "payment-gateway-australia",
+    title: "Payment gateways in Australia: how to choose",
+    seoTitle: "Best Payment Gateway Australia: Fees Compared",
+    date: "2026-12-25",
+    category: "Payments",
+    summary: "Stripe, Square, PayPal and Shopify Payments compared for Australian businesses, with real fees, examples and the questions to ask.",
+    image: "/blog/payment-gateways.jpg",
+    alt: "Stripe, Square, PayPal and Shopify logos",
+    ask: { title: "Taking payments online?", text: "Tell us how you sell. We'll suggest a gateway that fits, connect it and test it from checkout to refund.", interest: "Web development" },
+  },
+  {
+    slug: "square-fees-australia-vs-stripe",
+    title: "Square fees in Australia, and how Square compares with Stripe",
+    seoTitle: "Square Fees Australia vs Stripe: Which Costs Less?",
+    date: "2026-12-25",
+    category: "Payments",
+    summary: "Square charges 1.6% in person and 2.2% online in Australia. See when it beats Stripe, when it doesn't, and what each is good at.",
+    image: "/blog/square-stripe.jpg",
+    alt: "Square and Stripe logos side by side",
+    ask: { title: "Shop counter and website?", text: "We build Square websites and custom checkouts, and can help you keep stock and sales matched across both.", interest: "Web development" },
+  },
+  {
+    slug: "website-cost-australia",
+    title: "How much does a website cost in Australia?",
+    seoTitle: "How Much Does a Website Cost in Australia? (2026)",
+    date: "2026-12-25",
+    category: "Websites",
+    summary: "Typical Australian website prices for small business sites, online stores and custom builds, what moves the price, and how to compare quotes.",
+    image: pic("custom-web"),
+    alt: "Custom-built website by CoreNovaIT",
+    ask: { title: "Want a real number?", text: "Send us what you need and your budget range. We'll come back with a price and a timeline, and you own everything at the end.", interest: "Web development" },
+  },
+  {
+    slug: "app-development-cost-australia",
+    title: "How much does it cost to build an app in Australia?",
+    seoTitle: "App Development Cost in Australia (2026 Guide)",
+    date: "2026-12-25",
+    category: "Apps & software",
+    summary: "What simple, mid-range and complex apps cost in Australia, what you are paying for, and five ways to bring the price down.",
+    image: pic("mobile-apps"),
+    alt: "Mobile app screens by CoreNovaIT",
+    ask: { title: "Have an app in mind?", text: "Tell us the one job it has to do. We'll help you plan a first version for iPhone and Android and put a price on it.", interest: "Mobile apps" },
+  },
+  {
+    slug: "shopify-vs-wix-australia",
+    title: "Shopify or Wix: which is better for an Australian business?",
+    seoTitle: "Shopify vs Wix Australia: Which Should You Choose?",
+    date: "2026-12-25",
+    category: "Websites",
+    summary: "Shopify or Wix? Australian prices, card fees, strengths and limits compared, with a simple rule for choosing the right one.",
+    image: "/blog/shopify-wix.jpg",
+    alt: "Shopify and Wix logos side by side",
+    ask: { title: "Not sure which to pick?", text: "We build on both. Tell us what you sell and we'll recommend the one that suits you, not the one that suits us.", interest: "Web development" },
+  },
+  {
+    slug: "shopify-vs-woocommerce-australia",
+    title: "Shopify or WooCommerce: what each one really costs you",
+    seoTitle: "Shopify vs WooCommerce Australia: Costs Compared",
+    date: "2026-12-25",
+    category: "Websites",
+    summary: "Shopify is easier to run and WooCommerce gives more control. Compare the costs, fees and upkeep before you choose your store platform.",
+    image: "/blog/shopify-woocommerce.jpg",
+    alt: "Shopify and WooCommerce logos side by side",
+    ask: { title: "Starting or moving a store?", text: "We build Shopify and WooCommerce stores, and move products, customers and redirects between them.", interest: "Web development" },
+  },
+  {
+    slug: "custom-crm-vs-off-the-shelf",
+    title: "Custom CRM or ready-made: when is it worth building your own?",
+    seoTitle: "Custom CRM vs Off-the-Shelf: When to Build",
+    date: "2026-12-25",
+    category: "Apps & software",
+    summary: "Most small businesses should buy a CRM first. Five signs you have outgrown it, how to do the numbers, and the cheaper middle option.",
+    image: pic("crm"),
+    alt: "CRM pipeline by CoreNovaIT",
+    ask: { title: "Outgrown your CRM?", text: "Show us how you work today. We can set up, connect or build a CRM, and we'll say so if you don't need a new one.", interest: "CRMs" },
+  },
+  {
+    slug: "web-app-vs-website",
+    title: "Web app or website: what is the difference, and which do you need?",
+    seoTitle: "Web App vs Website: Which Do You Need?",
+    date: "2026-12-25",
+    category: "Apps & software",
+    summary: "A website informs, a web app lets people do things. Four questions that tell you which one you need, and the best order to build in.",
+    image: pic("web-apps"),
+    alt: "Web app dashboard by CoreNovaIT",
+    ask: { title: "Ready to plan it?", text: "Tell us the task you want to take off your team's hands. We'll suggest the simplest thing that does it.", interest: "Web apps" },
+  },
+  {
+    slug: "ai-receptionist-small-business",
+    title: "AI receptionists for small business: what they do, and when they pay off",
+    seoTitle: "AI Receptionist for Small Business: Worth It?",
+    date: "2026-12-25",
+    category: "AI",
+    summary: "What an AI receptionist can and can't do, how to work out if it pays for itself, and how to start safely in an Australian business.",
+    image: "/blog/ai-receptionist.jpg",
+    alt: "Business owner taking a phone call while working at a laptop",
+    credit: { name: "Vitaly Gariev", url: "https://unsplash.com/photos/fashion-designer-on-the-phone-working-on-a-laptop-kk4J92iaSBk" },
+    ask: { title: "Missing calls?", text: "We set up AI voice agents and chat assistants with your answers, your calendar and a clear way through to a person.", interest: "AI services" },
+  },
+  {
+    slug: "essential-eight-replacement-small-business",
+    title: "The Essential Eight is being replaced: what small businesses should do",
+    seoTitle: "Essential Eight Replacement: Small Business Guide",
+    date: "2026-12-25",
+    category: "IT & security",
+    summary: "ASD Essentials is taking over from the Essential Eight. What is changing, whether it applies to you, and the four steps to take first.",
+    image: "/blog/it-security.jpg",
+    alt: "Combination padlock on a computer keyboard",
+    credit: { name: "Sasun Bughdaryan", url: "https://unsplash.com/photos/a-padlock-rests-on-a-computer-keyboard-QP7RBa5r8HM" },
+    ask: { title: "Worried about your website?", text: "We can review and rebuild ageing websites and web apps, and agree the support you need after launch.", interest: "Web development" },
+  },
+  {
+    slug: "seo-for-small-business-australia",
+    title: "SEO for small business: a plain guide and a 90-day plan",
+    seoTitle: "SEO for Small Business Australia: 90-Day Plan",
+    date: "2026-12-25",
+    category: "SEO & marketing",
+    summary: "The four jobs that make up SEO, how long it takes, what to stop doing, and a 90-day plan an Australian small business can follow.",
+    image: "/blog/small-business.jpg",
+    alt: "Customer being served at the counter of a small shop",
+    credit: { name: "Christiann Koepke", url: "https://unsplash.com/photos/woman-paying-at-shop-counter-dQyS2pMYtok" },
+    ask: { title: "Want help with it?", text: "We handle SEO, local SEO, ads and tracking, so you can see which visits turn into enquiries.", interest: "SEO & marketing" },
+  },
+];
+
+export const bodyOf = (p: Post) => readFileSync(path.join(process.cwd(), "content", "posts", `${p.slug}.md`), "utf8");
+
+export const niceDate = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

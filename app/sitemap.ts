@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { POSTS } from "@/content/blog";
 
 const SITE_URL = "https://corenovait.com.au";
 
@@ -18,10 +19,17 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return ROUTES.map((route) => ({
+  const pages: MetadataRoute.Sitemap = ROUTES.map((route) => ({
     url: `${SITE_URL}${route.path}`,
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
+  const posts: MetadataRoute.Sitemap = POSTS.map((p) => ({
+    url: `${SITE_URL}/blog/${p.slug}`,
+    lastModified: p.updated ?? p.date,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  return [...pages, ...posts];
 }

@@ -106,12 +106,19 @@ $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
 // "Custom" opens a box to type in; put the cursor there
 $$('#form .own-on').forEach(c => c.addEventListener('change', () => { if (c.checked) c.closest('.pick').querySelector('.own').focus({ preventScroll: true }); }));
 
+// Remember the ad or campaign that brought the visitor, for this visit only,
+// so the enquiry email can say which one it was
+const AD_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+const adTags = AD_KEYS.map(k => [k, new URLSearchParams(location.search).get(k)]).filter(x => x[1]).map(x => x[0] + '=' + x[1].slice(0, 200)).join(' ');
+try { if (adTags) sessionStorage.setItem('from', adTags + ' (landed on ' + location.pathname + ')'); } catch {}
+const cameFrom = () => { try { return sessionStorage.getItem('from') || ''; } catch { return adTags; } };
+
 // Send the enquiry to the site's contact API
 $('#form')?.addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, sent = $('#sent'), button = form.querySelector('[type=submit]');
   const d = new FormData(form), val = k => String(d.get(k) || '').trim();
-  const extra = [['Phone', val('phone')], ['Role', val('role')], ['Heard about us', val('source')], ['Budget', val('budget') === 'Custom' ? val('budget_own') || 'Custom' : val('budget')]]
+  const extra = [['Phone', val('phone')], ['Role', val('role')], ['Heard about us', val('source')], ['Budget', val('budget') === 'Custom' ? val('budget_own') || 'Custom' : val('budget')], ['Came from', cameFrom()]]
     .filter(x => x[1]).map(x => x.join(': '));
   button.disabled = true;
   sent.className = 'sent';
@@ -126,6 +133,7 @@ $('#form')?.addEventListener('submit', async e => {
     if (!res.ok || !data || !data.success) throw new Error((data && data.message) || '');
     form.reset();
     sent.textContent = data.message;
+    window.gtag?.('event', 'generate_lead', { service: d.getAll('interest').join(', ') || 'Not chosen' });
   } catch (err) {
     sent.classList.add('bad');
     sent.textContent = err.message || "Couldn't send your message. Please email contact@corenovait.com.";

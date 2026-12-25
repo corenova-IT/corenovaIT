@@ -4,7 +4,7 @@ import path from "node:path";
 // Every page is built from the home page (public/home/index.html): its menu,
 // footer, styles and script. Change them there and all pages follow.
 
-const SITE_URL = "https://corenovait.com.au";
+export const SITE_URL = "https://corenovait.com.au";
 
 export const home = () => readFileSync(path.join(process.cwd(), "public", "home", "index.html"), "utf8");
 
@@ -68,7 +68,7 @@ export function sitePage({ path: url, title, description, main }: Page): Respons
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(description)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE_URL}${url}`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, "")
-    .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=2">`);
+    .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=3">`);
 
   const menu = relink(between(source, '<svg width="0"', "</nav>"), hasForm).replace(
     new RegExp(`<a href="${url}">`, "g"),
