@@ -22,7 +22,23 @@ const card = (c: CaseStudy) => `
     <p class="case-tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
   </div>
   <h2>${esc(c.title)}</h2>
+  ${c.story ? `<a class="case-more" href="/case-studies#${c.story.id}">Read the story</a>` : ""}
 </article>`;
+
+export const stories = (items: CaseStudy[] = CASE_STUDIES) =>
+  items
+    .flatMap(({ title, story }) =>
+      story
+        ? [`<article class="story" id="${story.id}">
+  <p class="tag">[ ${esc(title)} ]</p>
+  <h2>${esc(story.headline)}</h2>
+  <h3>The need</h3><p>${esc(story.need)}</p>
+  <h3>What we did</h3><p>${esc(story.did)}</p>
+  <h3>The result</h3><p>${esc(story.result)}</p>
+</article>`]
+        : []
+    )
+    .join("");
 
 export const cases = (items: CaseStudy[] = CASE_STUDIES) => `<div class="cases">${items.map(card).join("")}</div>`;
 

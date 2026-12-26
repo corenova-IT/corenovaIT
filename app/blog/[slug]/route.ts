@@ -29,7 +29,7 @@ const schema = (post: Post) => {
         dateModified: post.updated ?? post.date,
         image: `${SITE_URL}${post.image}`,
         mainEntityOfPage: url,
-        author: org,
+        author: { "@type": "Person", name: "Umair Khan", worksFor: org },
         publisher: org,
       },
       {
@@ -58,7 +58,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
     main: `${schema(post)}
 <div class="post-head">${heading(`<a href="/blog">Blog</a> / ${esc(post.category)}`, esc(post.title), esc(post.summary))}</div>
 <article class="wrap article">
-  <p class="byline">By CoreNovaIT <span>·</span> <time datetime="${esc(post.updated ?? post.date)}">${post.updated ? "Updated " : ""}${niceDate(post.updated ?? post.date)}</time> <span>·</span> ${readingMinutes(md)} min read</p>
+  <p class="byline">By Umair Khan, CoreNovaIT <span>·</span> <time datetime="${esc(post.updated ?? post.date)}">${post.updated ? "Updated " : ""}${niceDate(post.updated ?? post.date)}</time> <span>·</span> ${readingMinutes(md)} min read</p>
   <img src="${esc(post.image)}" alt="${esc(post.alt)}" width="1200" height="675">
   ${post.credit ? `<p class="credit">Photo: <a href="${esc(post.credit.url)}" target="_blank" rel="noopener">${esc(post.credit.name)}</a>, Unsplash</p>` : ""}
   <nav class="toc" aria-label="In this article"><b>In this article</b><ul>${contents(md).map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join("")}</ul></nav>

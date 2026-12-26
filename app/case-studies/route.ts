@@ -1,5 +1,5 @@
 import { CATEGORIES } from "@/content/case-studies";
-import { cases, filters, heading } from "@/lib/blocks";
+import { cases, filters, heading, stories } from "@/lib/blocks";
 import { sitePage } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -13,6 +13,7 @@ export function GET() {
 <section class="wrap">
   ${filters(CATEGORIES)}
   ${cases()}
-</section>`,
+</section>
+<section class="wrap stories">${stories()}</section>`,
   });
 }
