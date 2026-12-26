@@ -40,7 +40,7 @@ const ELSEWHERE: Record<string, string> = {
 function relink(html: string, hasForm: boolean): string {
   return html.replace(/href="(#[a-z0-9-]+)"/g, (all, hash: string) => {
     if (hash === "#quote" && hasForm) return all;
-    if (hash.startsWith("#s-")) return `href="/services${hash}"`;
+    if (hash.startsWith("#s-")) return `href="/services/${hash.slice(3)}"`;
     return ELSEWHERE[hash] ? `href="${ELSEWHERE[hash]}"` : all;
   });
 }
@@ -78,7 +78,7 @@ export function sitePage({ path: url, title, description, main }: Page): Respons
       /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
       () => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...organization() }).replace(/</g, "\\u003c")}</script>`
     )
-    .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=4">`);
+    .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=6">`);
 
   const menu = relink(between(source, '<svg width="0"', "</nav>"), hasForm).replace(
     new RegExp(`<a href="${url}">`, "g"),

@@ -508,3 +508,5 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .sv .pic.film.saas.near{background-image:url(assets/saas.jpg)}
 .sv .pic.film.ai.near{background-image:url(assets/ai-services.jpg)}
 .sv .pic.film.seo.near{background-image:url(assets/seo-marketing.jpg)}
+
+.svc-more{display:inline-block;margin-left:16px;padding:8px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}

@@ -123,3 +123,14 @@
 .inner main>section:not(.works):not(.white):not(.quote) .h2 em{color:#5c8a00}
 .inner .h2{margin-bottom:8px}
 .inner .tag+.h2{margin-top:12px}
+
+/* one page per service */
+.svc-head .tag a{text-decoration:underline}
+.svc-head .ph-title{font-size:clamp(44px,6.4vw,108px);max-width:14em;text-wrap:balance}
+.inner .svc-head .ph-head{padding-bottom:30px}
+.svc-film .pic{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:var(--r);background:#111}
+.svc-film .pic :is(video,img){width:100%;height:100%;object-fit:cover}
+.inner .faq-list .qa{margin-top:24px}
+.svc-head>p{margin-bottom:clamp(30px,3vw,48px)}
+.svc-head~section:not(.quote) .h2{margin-bottom:clamp(24px,2.6vw,44px)}
+.svc-head~.faq-list .qa{margin-top:0}
