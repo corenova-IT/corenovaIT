@@ -306,7 +306,8 @@ legend{font-size:clamp(18px,1.4vw,22px);font-weight:700;margin-bottom:14px}
 .shut svg{width:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .drop{top:68px!important;width:min(1120px,100vw - 28px);max-height:calc(100svh - 96px);overflow-y:auto;overscroll-behavior:contain;padding:8px 14px 16px}
 .quick{display:none}
-.panel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.panel{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.panel a:last-child{grid-column:span 2}
 .panel a{background:#161618;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:148px;transition:background .2s,color .2s}
 .panel b{font-size:18px;line-height:1.15}
 .panel small{font-size:14px;line-height:1.35;font-weight:500;color:#b9b5a1;margin-top:auto;transition:color .2s}
