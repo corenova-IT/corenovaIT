@@ -51,7 +51,13 @@ On Shopify, Wix, WooCommerce or Square, connecting a gateway is mostly settings:
 
 Either way, test the parts that go wrong: a declined card, a refund, a double click on the pay button, and a customer who closes the page halfway through. The order in your system should always match the money in your account.
 
+If you'd rather have it done for you, we [build online stores](/services/online-stores) and test every one of those cases.
+
 ## Common questions
+
+### What is the cheapest payment gateway in Australia?
+
+Of these four, Square is cheapest for online orders under about $55, and Stripe is cheapest above that. For large invoices, a bank payment through Stripe is cheaper still, because the fee stops at $3.50. See the full [Stripe fees](/blog/stripe-fees-australia) and [Square fees](/blog/square-fees-australia-vs-stripe).
 
 ### Can I use more than one gateway?
 

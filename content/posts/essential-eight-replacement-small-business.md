@@ -54,6 +54,7 @@ Business owners often protect the office and forget the site. Check that:
 - Backups run automatically and are stored somewhere else
 - Forms collect only the details you need
 - You know who to call if the site is hacked
+- The domain and hosting are in your business's name, not your developer's
 
 ## Common questions
 
@@ -64,3 +65,7 @@ Yes. The steps still work, and the effort counts towards the new framework once 
 ### Where is the official guidance?
 
 On [cyber.gov.au](https://www.cyber.gov.au/), run by the Australian Signals Directorate. Read it there before you make a compliance decision, because details may change during the transition.
+
+### What should I do first if my website is hacked?
+
+Change the passwords for your email, hosting and website admin, then tell your hosting company. Restore a backup from before the attack, update everything, and only then reopen the site. If customers' details may have been taken, get advice quickly, because you may have a legal duty to tell them.

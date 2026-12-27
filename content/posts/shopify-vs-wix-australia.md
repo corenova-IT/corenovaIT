@@ -60,3 +60,11 @@ Shopify has stronger tools for several currencies and markets. Check shipping an
 ### Should I look at WooCommerce too?
 
 Yes, if you already use WordPress or want full control. Read [Shopify or WooCommerce](/blog/shopify-vs-woocommerce-australia).
+
+### Can I run a service business on Shopify?
+
+You can, but you would pay for shop features you don't use. Wix, or a website built for you, usually suits a service business better.
+
+### Do I need a developer for either one?
+
+Not to start. Both can be set up by an owner with time and patience. A developer helps when you want a design that isn't a template, a connection to another system or a safe move from an old site. If that's you, see [online stores](/services/online-stores), and our [15 questions to ask first](/blog/questions-before-hiring-web-developer).

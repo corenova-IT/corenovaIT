@@ -50,3 +50,17 @@ Yes, and plenty of businesses do: Square on the counter and Stripe online. The c
 ## Remember the surcharge rule
 
 You can't pass card fees on as a surcharge for eftpos, Mastercard or Visa since 1 October 2026. Compare providers on what you keep after fees, because the fee is now part of your price. Our [payment gateway guide](/blog/payment-gateway-australia) covers PayPal and Shopify Payments as well.
+
+## Common questions
+
+### Does Square have a monthly fee in Australia?
+
+Not on the free plan. The Plus plan starts at $40 a month and adds more features.
+
+### How much does Square take from $100?
+
+$1.60 if the customer taps or inserts a card, and $2.20 if they pay online.
+
+### Can I use Square on my own website?
+
+Yes. Square has its own website builder, and a developer can connect Square payments to a custom site. We do [both](/services/online-stores).

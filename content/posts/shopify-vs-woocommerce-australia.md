@@ -17,7 +17,16 @@ WooCommerce's [own pricing page](https://woocommerce.com/pricing/) says most sto
 
 [Shopify Basic](https://www.shopify.com/au/pricing) is $56 a month, or $42 a month paid yearly. Paid apps are extra there as well.
 
-For a small store the yearly totals often end up close. The real difference is who does the work.
+Here is one year for a small store, using those prices:
+
+| Yearly cost | Shopify Basic | WooCommerce |
+|---|---|---|
+| Plan or hosting | $504, paid yearly | $300 to $4,200 |
+| Paid extras | $1,200 for five apps at $20 a month | $87 to $897 for three extensions |
+| Updates and fixes | Included for the platform | Your time, or a developer's |
+| Total before card fees | $1,704 | $387 to $5,097, plus upkeep |
+
+The five apps and three extensions are examples, and the WooCommerce prices may be in US dollars, so treat this as a rough guide. WooCommerce can be the cheaper choice if you look after it yourself. If you pay someone to do that, the gap closes quickly.
 
 ## Payment fees
 
@@ -55,3 +64,11 @@ WooCommerce has an edge for content because of WordPress. Shopify is quick and t
 ### Can I move from WooCommerce to Shopify, or back?
 
 Yes. Products, customers and orders can be moved in both directions. Plan the design, the redirects and any special features as new work.
+
+### Which is cheaper, Shopify or WooCommerce?
+
+WooCommerce, if you or someone on your team can maintain it. Shopify is often cheaper once you count paid help, and its cost is easier to predict.
+
+### How long does an online store take to build?
+
+A simple Shopify store on a ready-made theme can launch in a few days, [Shopify says](https://www.shopify.com/au/blog/build-website-timeline). A custom store more often takes months. See what is included when [we build one](/services/online-stores).

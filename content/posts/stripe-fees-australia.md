@@ -59,3 +59,15 @@ Not on standard pricing. You pay when you are paid.
 ### Does the fee include GST?
 
 Stripe's pricing page does not say. Your Stripe tax invoice shows what was charged, so give that to your accountant.
+
+### How much does Stripe take from $100?
+
+$1.95 on an Australian card online, so you receive $98.05. On an international card it takes $3.80.
+
+### Is Stripe cheaper than PayPal in Australia?
+
+For a standard online sale, yes. On $100, Stripe takes $1.95 and PayPal takes $3.20 at its standard rate. Our [payment gateway guide](/blog/payment-gateway-australia) shows more amounts.
+
+### Do I need a developer to use Stripe?
+
+Not for payment links and invoices, which you can create yourself. You need one to build Stripe into a [custom website or web app](/services/custom-built-websites).

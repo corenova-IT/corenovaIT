@@ -33,7 +33,19 @@ Before replacing a CRM, try connecting it. An automation can send website enquir
 
 Multiply the monthly price per user by the number of users, then by 36 months. For example, 25 users at $80 a month is $24,000 a year, or $72,000 over three years. Compare that with a quote for a custom system plus its yearly support.
 
-For five users the ready-made CRM almost always wins. For fifty, it is worth doing the sum.
+[Hatchet](https://hatchet.com.au/blog/how-much-does-custom-software-cost-in-australia-2026-guide/), a Perth software company, puts a custom CRM at $60,000 to $200,000, with maintenance at 15% to 20% of the build cost each year (checked on 27 December 2026). Using the lowest of those figures, three years looks like this:
+
+| Users | Ready-made at $80 a month each | Custom: $60,000 build plus 15% a year |
+|---|---|---|
+| 5 | $14,400 | $87,000 |
+| 25 | $72,000 | $87,000 |
+| 50 | $144,000 | $87,000 |
+
+So on cost alone, a custom CRM only starts to win somewhere above 30 users, even at the bottom of the price range. Below that, build one because the process demands it, not to save money. A small tool for a single process can cost less than a full CRM, so ask for that price too.
+
+## What about HubSpot, Salesforce or Zoho?
+
+Start there if your sales process is a normal one. They are ready in days, connect to common tools and have help pages for everything. Check three things on the current pricing page before you commit: the price per user on the plan that has the features you need, what happens to the price as your contacts grow, and how you export your data if you leave.
 
 ## If you do build one
 
@@ -52,3 +64,7 @@ A first version that handles one process can be live in months. Ask to see worki
 ### Will my team use it?
 
 Only if it saves them time. Sit with two of the people who will use it every day while it is being designed. If it asks them for more typing than the old way, they will go back to the spreadsheet.
+
+### Can I move from spreadsheets straight to a custom CRM?
+
+You can, but try a ready-made one for a few months first. You will learn which parts of your process matter, and that makes a custom build cheaper and better. We can [set up, connect or build a CRM](/services/crms), depending on what you find.

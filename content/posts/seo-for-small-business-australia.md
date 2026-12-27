@@ -6,6 +6,12 @@ SEO for a small business comes down to four jobs: **be easy for Google to read, 
 
 If you need enquiries this month, use ads for now and let SEO grow behind them.
 
+## How much does SEO cost in Australia?
+
+Most small businesses that hire help pay **$1,500 to $3,000 a month**, according to [What's the Damage](https://whatsthedamage.com.au/seo-cost/). [Prosperity Media](https://prosperitymedia.com.au/how-much-does-seo-cost-in-australia-2026-guide/), an SEO agency, gives a similar figure of $1,500 to $2,500 or more. Both were checked on 27 December 2026. Work on a single local area can cost less.
+
+Before you pay, ask what will be done each month and how you will see it. A report full of rankings isn't an answer. Pages written, problems fixed and enquiries counted are.
+
 ## Job 1: Make the site easy to read
 
 - Every page loads quickly on a phone
@@ -35,6 +41,18 @@ If you serve a local area, this job may bring results faster than any other.
 
 Links from other websites tell Google that people trust you. Good ones come from suppliers, partners, industry groups, local news and useful things you publish. Don't buy bulk links. They can get a site pushed down.
 
+## How to be recommended by ChatGPT and other AI tools
+
+Nobody outside these companies can promise you a place in an AI answer. You can make it more likely that your business is found and described correctly:
+
+1. **Answer the question in the first two sentences** of each page, then explain.
+2. **Use formats that are easy to quote,** such as comparison tables, steps, checklists and short questions with answers.
+3. **Give facts with a source and a date.** Vague claims are hard to repeat.
+4. **Say the same thing everywhere.** Your name, services and location should match on your site, your Google Business Profile and directories.
+5. **Get onto pages that already rank.** Ask an AI tool the question a customer would ask, see which pages it names as sources, and politely ask those writers to consider you.
+
+Test it once a month. Ask the same ten questions, and write down whether you are named and who is named instead.
+
 ## What to stop doing
 
 - Repeating the same phrase over and over, which is against Google's spam rules
@@ -57,6 +75,10 @@ Links from other websites tell Google that people trust you. Good ones come from
 
 Watch enquiries first, then clicks and impressions in Search Console. Rankings alone don't pay the bills.
 
-### What about ChatGPT and other AI search?
+### Why is my website not showing on Google?
 
-The same work helps: clear answers near the top of the page, facts with sources, and a business that is described the same way everywhere.
+Search for "site:" followed by your web address. If nothing appears, Google may not have your pages yet, so submit your sitemap in Search Console and check for a setting that blocks search engines. If your pages do appear but far down, the problem is usually strong competition or thin pages.
+
+### Can I do SEO myself?
+
+Much of it, yes. You know your customers' questions better than any agency. Many owners write the answers themselves and get help with the technical work, which is one way [we can help](/services/seo-marketing).

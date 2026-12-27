@@ -20,7 +20,7 @@ function block(chunk: string): string {
   if (chunk.startsWith("### ")) return `<h3>${inline(chunk.slice(4))}</h3>`;
   if (chunk.startsWith("## ")) return `<h2 id="${slug(chunk.slice(3))}">${inline(chunk.slice(3))}</h2>`;
   if (lines.every((l) => l.startsWith("- "))) return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`;
-  if (lines.every((l) => /^\d+\. /.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
+  if (lines.every((l) => /^\d+\. /.test(l))) return `<ol${/^1\./.test(chunk) ? "" : ` start="${parseInt(chunk)}"`}>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
   if (lines[0].startsWith("|")) {
     const [top, , ...rows] = lines;
     return `<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${cells(top).map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows

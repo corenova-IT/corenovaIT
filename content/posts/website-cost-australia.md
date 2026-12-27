@@ -19,6 +19,10 @@ Those ranges come from three Australian price guides, checked on 25 December 202
 4. **Custom features.** A calculator, member area or quote builder is software, and is priced like it.
 5. **Moving an old site.** Old pages need redirects, or you can lose the search traffic you already have.
 
+## Why do quotes differ so much?
+
+Because the word "website" hides the real list of work. One company includes writing, photos, testing and moving your old pages. Another leaves all four out and mentions it later. Rates differ too: a freelancer costs less per hour than an agency, and an overseas team less again.
+
 ## The costs after launch
 
 A website is not a one-off purchase. Ask for these in writing before you sign:
@@ -31,6 +35,19 @@ A website is not a one-off purchase. Ask for these in writing before you sign:
 
 As one example, [Shopify's Basic plan](https://www.shopify.com/au/pricing) is $56 a month, or $42 a month paid yearly, before any apps.
 
+## One payment or a monthly plan?
+
+Some companies build the site for little or nothing upfront and charge every month. Add up three years before you decide. These figures are only an example:
+
+| | Pay once | Monthly plan |
+|---|---|---|
+| Upfront | $4,000 | $0 |
+| Each month | $40 for hosting and updates | $180 |
+| Total after three years | $5,440 | $6,480 |
+| If you stop paying | You keep the site | Often you lose it |
+
+A monthly plan can help your cash flow. Ask what you own if you leave, and how long you must stay. If you want to spread the cost of a site you will own, ask for stage payments instead.
+
 ## How to compare two quotes
 
 A $3,000 quote and a $9,000 quote are often for two different things. Ask both companies:
@@ -42,7 +59,7 @@ A $3,000 quote and a $9,000 quote are often for two different things. Ask both c
 5. Who owns the design, the code and the domain when it's finished?
 6. What happens if something breaks in the first month?
 
-Question five matters most. You should own all of it. If the domain is registered in the developer's name, moving away later can be slow and painful.
+Question five matters most. You should own all of it. If the domain is registered in the developer's name, moving away later can be slow and painful. Our [15 questions to ask before hiring a web developer](/blog/questions-before-hiring-web-developer) go further.
 
 ## Where to save, and where not to
 
@@ -54,8 +71,16 @@ Question five matters most. You should own all of it. If the domain is registere
 
 ### How long does a website take?
 
-It depends on the size and on how fast content and approvals arrive. Ask for dates for each stage, and for what the company needs from you at each one.
+A basic website usually takes two to four weeks, a mid-sized business site four to eight weeks, and an online store eight weeks or more. Those are typical times from a 2026 GoodFirms survey of web companies, [reported by Shopify](https://www.shopify.com/au/blog/build-website-timeline) and checked on 27 December 2026. Late content and slow approvals are what stretch them, so ask what the company needs from you at each stage.
 
 ### Is a cheap website worth it?
 
 It can be, if you need a simple page while you test an idea. It becomes expensive when you have to rebuild it a year later because it can't do the next thing you need.
+
+### Can I pay for a website in instalments?
+
+Often, yes. A common way is to pay part at the start, part when you approve the design and the rest at launch. Tie each payment to something you can see.
+
+### Should I redesign my site or start again?
+
+Redesign if the pages load quickly, you can edit them and only the look is dated. Start again if it is slow on phones, hard to update or can't do what you now need. Either way, keep the pages that bring visitors and redirect any address that changes. We do [both kinds of work](/services/web-development).

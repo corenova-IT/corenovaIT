@@ -20,6 +20,20 @@ The screens you can see are often the smaller part. The budget also covers:
 - **Testing** on many phones and screen sizes
 - **App store launch:** listings, screenshots, privacy details and review
 
+## What does a first version cost?
+
+[WebAlive](https://www.webalive.com.au/how-much-does-it-cost-to-build-app/) says many first versions, often called an MVP, fall between $15,000 and $50,000. A first version does one job well for one type of user. It isn't a cheap copy of the full app.
+
+## How long does an app take to build?
+
+| Group | Typical time |
+|---|---|
+| Simple | 1 to 3 months |
+| Mid-range | 3 to 6 months |
+| Complex | 6 to 12 months or more |
+
+These times are also from WebAlive, checked on 27 December 2026. Other agencies give different figures. Allow extra time for store review, and for your own decisions.
+
 ## Fixed fees you can't avoid
 
 - Google Play charges a [one-time US$25 registration fee](https://support.google.com/googleplay/android-developer/answer/6112435)
@@ -37,6 +51,8 @@ The screens you can see are often the smaller part. The budget also covers:
 ## Plan for after launch
 
 Apple and Google release new versions every year, and apps need updates to keep working. Set money aside for updates, hosting, support and the improvements users ask for. Get the monthly figure from your developer before you begin.
+
+As a planning figure, [Hatchet](https://hatchet.com.au/blog/how-much-does-custom-software-cost-in-australia-2026-guide/), a Perth software company, puts yearly maintenance at 15% to 20% of the build cost. On a $50,000 app that is $7,500 to $10,000 a year.
 
 ## What to send when you ask for a quote
 
@@ -58,4 +74,12 @@ They speed up parts of the work and are useful for early prototypes. Payments, s
 
 ### Do I own the code?
 
-You should, and the contract should say so. Ask for the code to sit in an account that you control.
+You should, and the contract should say so. In Australia a freelance developer usually keeps the copyright unless a [written agreement transfers it](https://sprintlaw.com.au/articles/freelance-developer-ip-ownership/). Ask for the code to sit in an account that you control.
+
+### Should I hire a freelancer, an agency or an offshore team?
+
+It depends on the size of the app and on who can check the work. A freelancer can suit a small, clear app. An agency suits one that needs design, code and support together. An offshore team can cost less if you can write a detailed brief and check the work.
+
+### Do I need an app at all?
+
+Not always. If customers will use it once or twice a year, a good mobile website does the job for less. An app makes sense when people come back often, or need the camera, notifications or offline use. See how we approach [mobile apps](/services/mobile-apps).

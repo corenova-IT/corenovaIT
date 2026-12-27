@@ -24,6 +24,23 @@ An AI receptionist answers your phone, asks what the caller needs, and then book
 | Handles odd questions | No | Yes | Partly |
 | Cost pattern | Almost free | Per call or per minute | Setup, then monthly or per minute |
 
+## What does an AI receptionist cost in Australia?
+
+Entry plans start between about **$20 and $300 a month**, and most sit between $99 and $149. The price depends on how many calls or minutes are included:
+
+| Product | Starts from, per month | What that includes |
+|---|---|---|
+| OfficeHQ | $20 | 10 AI calls, then $1.50 a call |
+| Hey Jodie | $99 | Message-taking. Bookings and transfers start at $199 |
+| Johnni | $139 | 60 minutes, then 50c a minute |
+| Lyngo | $139 | 45 calls, then $3 a call |
+| AiDial | $149 | 60 calls, then $2.49 a call |
+| Sophiie | $299 | 250 minutes, then 30c a minute |
+
+These prices come from a [comparison by Waboom AI](https://www.waboom.ai/compare/ai-receptionists-australia), which sells a product of its own and says it read each company's website on 23 and 24 December 2026. It says most of them add GST on top. We haven't tested these products, and this isn't a recommendation. Check the company's own page before you buy.
+
+A receptionist built for your business costs more to set up, and makes sense when it has to work with your own booking or job system.
+
 ## Work out if it pays for itself
 
 Look at your phone records for one month and count three things:
@@ -32,7 +49,7 @@ Look at your phone records for one month and count three things:
 2. How many of those were new customers, as a rough share
 3. What an average new customer is worth
 
-Say you miss 40 calls a month and 10 are new customers. If you win three of those ten and each is worth $300, that is $900 a month you are losing. Compare that figure with the monthly price. If you only miss five calls a month, you probably don't need this.
+Say you miss 40 calls a month and 10 are new customers. If you win three of those ten and each is worth $300, that is $900 a month you are losing. Compare that figure with the monthly price, including the extra calls: 40 calls would fit inside several of the plans above. If you only miss five calls a month, you probably don't need this.
 
 ## Rules to think about in Australia
 
@@ -60,3 +77,11 @@ Current voice systems are good, but suburb and business names still trip them up
 ### What if my customers would rather type?
 
 Then a chat assistant on your website may help more. It uses the same answers and costs less to run.
+
+### Will an AI receptionist replace my staff?
+
+It works best next to them. It takes the calls nobody could answer, and your team spends its time on the people who need a person.
+
+### What else can AI do for a small business?
+
+Useful first jobs are sorting enquiries, drafting replies, booking and sending reminders. Pick the task you repeat most and measure the time saved. Our [AI services page](/services/ai-services) has more examples.

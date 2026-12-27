@@ -39,7 +39,7 @@ It isn't right for everything. If you need heavy use of phone features, or custo
 2. **Web app next,** for the one task your customers or team repeat most.
 3. **Mobile app last,** once people use the web app often enough to want it on their phone.
 
-This order spreads the cost, and each step tells you whether the next one is worth paying for. See our [app cost guide](/blog/app-development-cost-australia) for typical budgets.
+This order spreads the cost, and each step tells you whether the next one is worth paying for. See our [website cost guide](/blog/website-cost-australia) and [app cost guide](/blog/app-development-cost-australia) for typical budgets.
 
 ## Common questions
 
@@ -50,3 +50,11 @@ Often, yes. Tell your developer early if you plan to, because it affects which p
 ### Do web apps show up on Google?
 
 The public pages can. Anything behind a login won't, and shouldn't. Keep your sales pages open and put only the account area behind the login.
+
+### How much does a web app cost in Australia?
+
+A small one usually costs $30,000 to $80,000 and takes 8 to 14 weeks, according to [Hatchet](https://hatchet.com.au/blog/how-much-does-custom-software-cost-in-australia-2026-guide/), a Perth software company (checked on 27 December 2026). Cutting the first version down to one task is the surest way to spend less.
+
+### Do I need a custom web app, or is there a ready-made one?
+
+Look for a ready-made tool first. Booking, invoicing and job management all have good ones. A [custom web app](/services/web-apps) is worth it when no tool fits, or when you are paying for three tools and still copying details between them.
