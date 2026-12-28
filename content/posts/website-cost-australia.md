@@ -21,7 +21,7 @@ Those ranges come from three Australian price guides, checked on 25 December 202
 
 ## Why do quotes differ so much?
 
-Because the word "website" hides the real list of work. One company includes writing, photos, testing and moving your old pages. Another leaves all four out and mentions it later. Rates differ too: a freelancer costs less per hour than an agency, and an overseas team less again.
+Because the word "website" hides the real list of work. One company includes writing, photos, testing and moving your old pages. Another leaves all four out and mentions it later. Rates differ too: a freelancer costs less per hour than an agency, and an overseas team less again. Our guide to [freelancers, agencies and offshore teams](/blog/freelancer-agency-or-offshore-developer) compares them.
 
 ## The costs after launch
 

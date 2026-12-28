@@ -78,7 +78,7 @@ You should, and the contract should say so. In Australia a freelance developer u
 
 ### Should I hire a freelancer, an agency or an offshore team?
 
-It depends on the size of the app and on who can check the work. A freelancer can suit a small, clear app. An agency suits one that needs design, code and support together. An offshore team can cost less if you can write a detailed brief and check the work.
+It depends on the size of the app and on who can check the work. A freelancer can suit a small, clear app. An agency suits one that needs design, code and support together. An offshore team can cost less if you can write a detailed brief and check the work. We compare all three in [this guide](/blog/freelancer-agency-or-offshore-developer).
 
 ### Do I need an app at all?
 

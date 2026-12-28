@@ -133,7 +133,7 @@ export const SERVICES: Service[] = [
       ["Can you take over a site someone else built?", "Often, yes. We look at the code first and tell you whether to repair it or rebuild it."],
     ],
     work: ["speednetrdc"],
-    posts: ["website-cost-australia", "questions-before-hiring-web-developer", "web-app-vs-website"],
+    posts: ["website-cost-australia", "freelancer-agency-or-offshore-developer", "web-app-vs-website"],
   },
   {
     slug: "web-apps",

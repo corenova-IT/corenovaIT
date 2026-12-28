@@ -23,6 +23,18 @@ const pic = (name: string) => `/home/assets/${name}.jpg`;
 
 export const POSTS: Post[] = [
   {
+    slug: "freelancer-agency-or-offshore-developer",
+    title: "Freelancer, agency or offshore team: which should build your website?",
+    seoTitle: "Freelancer vs Agency vs Offshore Web Developer",
+    date: "2026-12-28",
+    category: "Websites",
+    summary: "Freelancer, local agency or offshore team? Compare rates, risks and best uses, and see how to hire an overseas web developer safely.",
+    image: "/blog/freelancer-agency-offshore.jpg",
+    alt: "Man on a video call with a colleague at his desk",
+    credit: { name: "LinkedIn Sales Solutions", url: "https://unsplash.com/photos/man-in-blue-and-white-plaid-dress-shirt-using-macbook-pro-6ie6OjshvWg" },
+    ask: { title: "Want to compare us?", text: "Send us the same brief you send the others. We'll tell you what is included, what isn't, and who would do the work.", interest: "Web development" },
+  },
+  {
     slug: "questions-before-hiring-web-developer",
     title: "What to ask before hiring a web developer: 15 questions",
     seoTitle: "15 Questions to Ask Before Hiring a Web Developer",
