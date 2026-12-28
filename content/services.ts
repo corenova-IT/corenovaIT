@@ -76,7 +76,7 @@ export const SERVICES: Service[] = [
       ["Will a redesign hurt our Google ranking?", "It can if old addresses are dropped. We keep them or redirect them, which protects what you already have."],
       ["Who owns the website?", "You do. Ownership is agreed before we start, and everything can be transferred to you."],
     ],
-    posts: ["website-cost-australia", "questions-before-hiring-web-developer", "web-app-vs-website"],
+    posts: ["website-cost-australia", "questions-before-hiring-web-developer", "web-developer-disappeared"],
   },
   {
     slug: "online-stores",

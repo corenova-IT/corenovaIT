@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 const list = () => {
   if (POSTS.length === 0) return `<p class="lead rv">Our first articles are on the way.</p>`;
   return `${filters([...new Set(POSTS.map((p) => p.category))])}
-<div class="posts">${POSTS.map(
+<div class="posts post-list">${POSTS.map(
     (p) => `<a class="post-card rv" data-cat="${esc(p.category)}" href="/blog/${esc(p.slug)}">
   <img loading="lazy" decoding="async" src="${esc(p.image)}" alt="" width="600" height="338">
   <time datetime="${esc(p.date)}">${esc(p.category)}</time><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p></a>`

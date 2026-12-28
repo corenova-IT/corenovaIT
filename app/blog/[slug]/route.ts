@@ -61,7 +61,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
   <p class="byline">By Umair, CoreNovaIT <span>·</span> <time datetime="${esc(post.updated ?? post.date)}">${post.updated ? "Updated " : ""}${niceDate(post.updated ?? post.date)}</time> <span>·</span> ${readingMinutes(md)} min read</p>
   <img src="${esc(post.image)}" alt="${esc(post.alt)}" width="1200" height="675">
   ${post.credit ? `<p class="credit">Photo: <a href="${esc(post.credit.url)}" target="_blank" rel="noopener">${esc(post.credit.name)}</a>, Unsplash</p>` : ""}
-  <nav class="toc" aria-label="In this article"><b>In this article</b><ul>${contents(md).map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join("")}</ul></nav>
+  <nav class="toc" aria-label="In this article"><details open><summary>In this article</summary><ul>${contents(md).map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join("")}</ul></details><script>if(innerWidth<701)document.querySelector(".toc details").open=false</script></nav>
   ${markdown(md)}
   <section class="why">
     <h2>Good work may cost less than you think</h2>

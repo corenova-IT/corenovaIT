@@ -23,6 +23,18 @@ const pic = (name: string) => `/home/assets/${name}.jpg`;
 
 export const POSTS: Post[] = [
   {
+    slug: "web-developer-disappeared",
+    title: "Your web developer has disappeared: how to get your website back",
+    seoTitle: "Web Developer Disappeared? Get Your Website Back",
+    date: "2026-12-29",
+    category: "Websites",
+    summary: "Web developer not answering? Secure your domain, hosting and files in the right order, with the Australian steps for .au names.",
+    image: "/blog/developer-disappeared.jpg",
+    alt: "Empty office chair in front of an orange tiled wall",
+    credit: { name: "Florian Schmetz", url: "https://unsplash.com/photos/black-leather-rolling-chair-beside-orange-wall-2ARQfzpg--E" },
+    ask: { title: "Stuck without a developer?", text: "Tell us what you can and can't log in to. We'll look at the site and say honestly whether to repair it or rebuild it.", interest: "Web development" },
+  },
+  {
     slug: "freelancer-agency-or-offshore-developer",
     title: "Freelancer, agency or offshore team: which should build your website?",
     seoTitle: "Freelancer vs Agency vs Offshore Web Developer",

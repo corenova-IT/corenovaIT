@@ -23,8 +23,12 @@ function block(chunk: string): string {
   if (lines.every((l) => /^\d+\. /.test(l))) return `<ol${/^1\./.test(chunk) ? "" : ` start="${parseInt(chunk)}"`}>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
   if (lines[0].startsWith("|")) {
     const [top, , ...rows] = lines;
-    return `<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${cells(top).map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows
-      .map((r) => `<tr>${cells(r).map((c) => `<td>${c}</td>`).join("")}</tr>`)
+    const heads = cells(top);
+    // On phones a wide or wordy table turns into one small block per row (see .stack in pages.css).
+    // The roles keep it a table for screen readers when that happens.
+    const stack = heads.length > 3 || (heads.length === 3 && rows.some((r) => r.split("|").some((c) => c.trim().length > 45)));
+    return `<div class="table${stack ? " stack" : ""}" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row">${heads.map((c) => `<th scope="col" role="columnheader">${c}</th>`).join("")}</tr></thead><tbody role="rowgroup">${rows
+      .map((r) => `<tr role="row">${cells(r).map((c, i) => `<td role="cell" data-label="${heads[i].replace(/<[^>]+>/g, "")}">${c}</td>`).join("")}</tr>`)
       .join("")}</tbody></table></div>`;
   }
   return `<p>${inline(lines.join(" "))}</p>`;

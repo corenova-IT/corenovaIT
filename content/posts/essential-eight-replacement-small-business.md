@@ -54,7 +54,7 @@ Business owners often protect the office and forget the site. Check that:
 - Backups run automatically and are stored somewhere else
 - Forms collect only the details you need
 - You know who to call if the site is hacked
-- The domain and hosting are in your business's name, not your developer's
+- The domain and hosting are in your business's name. If they aren't, read [how to get your website back](/blog/web-developer-disappeared)
 
 ## Common questions
 

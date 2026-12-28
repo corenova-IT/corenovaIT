@@ -59,7 +59,7 @@ A $3,000 quote and a $9,000 quote are often for two different things. Ask both c
 5. Who owns the design, the code and the domain when it's finished?
 6. What happens if something breaks in the first month?
 
-Question five matters most. You should own all of it. If the domain is registered in the developer's name, moving away later can be slow and painful. Our [15 questions to ask before hiring a web developer](/blog/questions-before-hiring-web-developer) go further.
+Question five matters most. You should own all of it. If the domain is registered in the developer's name, moving away later can be slow and painful. Our [15 questions to ask before hiring a web developer](/blog/questions-before-hiring-web-developer) go further, and if it has already happened, read [how to get your website back](/blog/web-developer-disappeared).
 
 ## Where to save, and where not to
 
