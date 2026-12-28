@@ -285,7 +285,8 @@ legend{font-size:clamp(18px,1.4vw,22px);font-weight:700;margin-bottom:14px}
 .isle>*{position:absolute;top:0;left:50%;translate:-50% 0;opacity:0;visibility:hidden;filter:blur(8px);scale:.94;transition:opacity .22s,filter .3s,scale .4s var(--ease),visibility .22s}
 .isle[data-state=mini] .mini,.isle:is([data-state=bar],[data-state=drop]) .bar-row,.isle[data-state=drop] .drop,.isle[data-state=note] .note{opacity:1;visibility:visible;filter:none;scale:1;transition-delay:.1s}
 .mini{display:flex;align-items:center;gap:14px;height:52px;padding:0 9px 0 18px;white-space:nowrap;font-size:17px;font-weight:700}
-.mini>img{width:34px;height:auto}
+.mini picture{display:flex}
+.mini img{width:34px;height:auto}
 .now{display:flex;align-items:center;gap:9px}
 .now i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:live 2s ease-in-out infinite}
 @keyframes live{50%{opacity:.3;scale:.7}}
@@ -511,3 +512,6 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .sv .pic.film.seo.near{background-image:url(assets/seo-marketing.jpg)}
 
 .svc-more{display:inline-block;margin-left:16px;padding:8px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* phones: the full logo in the small menu, instead of the symbol and the section name */
+@media(max-width:900px){.mini{gap:20px;height:56px;padding:0 10px 0 22px}.mini img{width:152px;height:23px}.mini .now{display:none}}
