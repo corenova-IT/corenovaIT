@@ -346,6 +346,6 @@ export const SERVICES: Service[] = [
       ["Will we own the ad accounts?", "Yes. We recommend the accounts are in your business name and you give us access."],
     ],
     work: ["speednetrdc"],
-    posts: ["seo-for-small-business-australia"],
+    posts: ["seo-for-small-business-australia", "seo-or-google-ads-small-business"],
   },
 ];

@@ -6,6 +6,8 @@ SEO for a small business comes down to four jobs: **be easy for Google to read, 
 
 If you need enquiries this month, use ads for now and let SEO grow behind them.
 
+Not sure which to pay for first? We compare the two in [SEO or Google Ads](/blog/seo-or-google-ads-small-business).
+
 ## How much does SEO cost in Australia?
 
 Most small businesses that hire help pay **$1,500 to $3,000 a month**, according to [What's the Damage](https://whatsthedamage.com.au/seo-cost/). [Prosperity Media](https://prosperitymedia.com.au/how-much-does-seo-cost-in-australia-2026-guide/), an SEO agency, gives a similar figure of $1,500 to $2,500 or more. Both were checked on 27 December 2026. Work on a single local area can cost less.

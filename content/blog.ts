@@ -23,6 +23,17 @@ const pic = (name: string) => `/home/assets/${name}.jpg`;
 
 export const POSTS: Post[] = [
   {
+    slug: "seo-or-google-ads-small-business",
+    title: "SEO or Google Ads: which should a small business pay for first?",
+    seoTitle: "SEO or Google Ads for Small Business? Costs Compared",
+    date: "2026-12-30",
+    category: "SEO & marketing",
+    summary: "SEO or Google Ads? Compare Australian costs, speed and risk, work out if ads can pay for you, and see how to use both without waste.",
+    image: "/blog/seo-or-google-ads.jpg",
+    alt: "SEO shown as a slowly rising line, and ads as a line that jumps up and drops when you stop paying",
+    ask: { title: "Not sure where to spend?", text: "Tell us what you sell and what a customer is worth. We'll say which one we would start with, and why.", interest: "SEO & marketing" },
+  },
+  {
     slug: "web-developer-disappeared",
     title: "Your web developer has disappeared: how to get your website back",
     seoTitle: "Web Developer Disappeared? Get Your Website Back",
