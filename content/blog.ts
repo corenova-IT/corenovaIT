@@ -23,6 +23,17 @@ const pic = (name: string) => `/home/assets/${name}.jpg`;
 
 export const POSTS: Post[] = [
   {
+    slug: "google-ads-cost-australia",
+    title: "How much do Google Ads cost in Australia?",
+    seoTitle: "Google Ads Cost Australia 2027: Clicks, Fees, GST",
+    date: "2027-01-01",
+    category: "SEO & marketing",
+    summary: "What Google Ads cost a small Australian business in 2027: click prices by industry, management fees, GST, and how to work out your own number.",
+    image: "/blog/google-ads-cost.jpg",
+    alt: "A $10 click becomes a $100 enquiry and then a $333 customer",
+    ask: { title: "Will ads pay for you?", text: "Tell us what you sell, where, and what a customer is worth. We'll work through the numbers with you before you spend anything.", interest: "SEO & marketing" },
+  },
+  {
     slug: "seo-or-google-ads-small-business",
     title: "SEO or Google Ads: which should a small business pay for first?",
     seoTitle: "SEO or Google Ads for Small Business? Costs Compared",

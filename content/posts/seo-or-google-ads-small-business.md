@@ -25,7 +25,7 @@
 | Professional services | $8.21 | About 183 |
 | Legal, finance and insurance | $15 to $20 or more | 100 or fewer |
 
-We worked out the last column ourselves. Prices were checked on 30 December 2026. Both sources sell or promote marketing services, and your own costs will differ.
+We worked out the last column ourselves. Prices were checked on 30 December 2026. Both sources sell or promote marketing services, and your own costs will differ. See [what Google Ads cost in Australia](/blog/google-ads-cost-australia) for management fees, GST and more industries.
 
 ## Work out whether ads can pay
 
