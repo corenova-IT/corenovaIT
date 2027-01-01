@@ -2,6 +2,25 @@ import { CASE_STUDIES } from "@/content/case-studies";
 import { cases, heading, quoteForm, testimonial } from "@/lib/blocks";
 import { sitePage } from "@/lib/site";
 
+// The Australian contact. Only details the company supplied: do not add a bio without checking it
+const andy = `<section class="wrap" id="australia">
+  <div class="who rv">
+    <img src="/home/assets/andy-oraha.jpg" width="735" height="919" alt="Andy Oraha, Chief Sales Officer at CoreNovaIT" loading="lazy">
+    <div>
+      <p class="tag">[ Your contact in Australia ]</p>
+      <h2>Andy Oraha</h2>
+      <p class="role">Chief Sales Officer</p>
+      <p class="lead">Andy is responsible for the Australian market at CoreNovaIT. If your business is in Australia, he is the person to call.</p>
+      <dl>
+        <div><dt>Mobile</dt><dd><a href="tel:+61431029303">+61 431 029 303</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:contact@corenovait.com">contact@corenovait.com</a></dd></div>
+        <div><dt>Post</dt><dd>PO Box 773, Merrylands, NSW 2160</dd></div>
+      </dl>
+      <a class="pill lime" href="tel:+61431029303">Call Andy <i class="ar"></i></a>
+    </div>
+  </div>
+</section>`;
+
 export const dynamic = "force-static";
 
 export function GET() {
@@ -24,6 +43,7 @@ export function GET() {
     <li class="rv" style="--d:3"><b>4</b><h3>Launch &amp; support</h3><p>We put it live, hand it over and agree the support you need.</p></li>
   </ol>
 </section>
+${andy}
 <section class="wrap">
   <p class="tag rv">[ Our work ]</p>
   <h2 class="h2 rv">What we've <em>made.</em></h2>

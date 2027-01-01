@@ -175,7 +175,7 @@ if (fine && !calm) $$('[data-magnet]').forEach(b => {
 
 // One loop drives everything tied to scroll or cursor
 if (calm) { says.forEach(s => s.w.forEach(w => w.classList.add('on'))); return; }
-const hero = $('[data-hero]'), copy = $('[data-copy]'), ph2 = $('.ph2 video');
+const hero = $('[data-hero]'), ph2 = $('.ph2 video');
 const bands = $$('[data-mq]').map(el => ({ el, s: +el.dataset.mq, x: 0, w: 0, st: [...el.querySelectorAll('.star')] }));
 const size = () => bands.forEach(b => { b.w = b.el.scrollWidth / 2; });
 size(); addEventListener('resize', size); document.fonts && document.fonts.ready.then(size);
@@ -187,7 +187,6 @@ addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.
   cx += (mx - cx) * .06; cy += (my - cy) * .06;
   if (hero && y < vh * 1.2) {
     hero.style.transform = `translate3d(${cx * -26}px,${y * .16 + cy * -16}px,0) scale(${1 + y * .00012})`;
-    copy.style.transform = `translate(${cx * 34}px,${cy * 24 + y * .1}px) rotate(${y * .06}deg)`;
   }
   rot += .35 + Math.abs(v) * .25;
   // read every position first and only then write, so the page is laid out once per frame

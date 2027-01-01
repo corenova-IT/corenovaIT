@@ -46,8 +46,7 @@ a:hover .ar{transform:translate(.18em,-.18em) scale(1.12)}
 .photo .ph img{object-position:50% 30%;filter:grayscale(1) contrast(1.05) brightness(1.15)}
 .photo::before{content:"";position:absolute;inset:0;z-index:1;background:#5f76b4;mix-blend-mode:color;opacity:.8}
 .photo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgba(1,1,1,.3),transparent 24%,rgba(1,1,1,.06) 44%,rgba(1,1,1,.34) 62%,rgba(1,1,1,.78) 82%,var(--bg) 97%)}
-.hero-mid{display:flex;justify-content:space-between;align-items:flex-start;margin:clamp(24px,3vw,44px) var(--pad) 0}
-.copy{width:clamp(96px,14.2vw,230px);opacity:.36;will-change:transform}
+.hero-mid{display:flex;justify-content:flex-end;align-items:flex-start;margin:clamp(24px,3vw,44px) var(--pad) 0}
 .intro{text-align:right;max-width:21em;font-size:clamp(15px,1.2vw,19px);line-height:1.25;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
 .hero-foot{margin:auto var(--pad) 0;padding-bottom:clamp(28px,3.4vw,52px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .hero h1{font-size:clamp(54px,9vw,158px);line-height:1;margin-top:.14em;margin-left:-.04em}
@@ -198,7 +197,6 @@ h1 em,.h2 em,.word span:nth-child(n+5){color:var(--lime)}
 
 /* MENU AND BANNER SPACING */
 .hero{height:auto;min-height:clamp(620px,100svh,1060px)}
-.copy{width:min(14.2vw,24svh,230px);min-width:90px}
 .hero-foot{padding-top:clamp(36px,6svh,72px);padding-bottom:clamp(36px,4vw,64px)}
 .hero .tag{margin-bottom:clamp(10px,1.2vw,18px)}
 .hero h1{font-size:clamp(56px,min(10vw,19svh),176px);line-height:1.1;margin-top:0}
@@ -351,6 +349,9 @@ legend{font-size:clamp(18px,1.4vw,22px);font-weight:700;margin-bottom:14px}
 
 /* NEW LOGO: white and green, so it always sits on black */
 .duo .atom{background:#010101;border-color:rgba(255,250,220,.35)}
+/* second badge: the CoreNovaIT mark with its dots turning */
+.duo .atom.live{background:var(--lime,#a8f800);border-color:transparent;color:#010101;padding:0}
+.duo .atom.live .atoms{width:54%}
 .home img{width:clamp(160px,13.5vw,206px)}
 @media(max-width:900px){.home img{width:138px}}
 /* LOGO v3 (wider shape) */
@@ -370,7 +371,6 @@ legend{font-size:clamp(18px,1.4vw,22px);font-weight:700;margin-bottom:14px}
 .hero{height:auto;min-height:clamp(560px,100svh,900px);padding-top:clamp(92px,11svh,112px)}
 .hero h1{font-size:clamp(56px,min(9vw,17svh),160px);line-height:1.08}
 .hero-mid{margin-top:clamp(8px,2svh,28px)}
-.copy{width:min(12vw,19svh,190px);min-width:80px}
 .hero-foot{padding-top:clamp(20px,3svh,44px);padding-bottom:clamp(28px,4svh,52px)}
 
 /* smaller menu logo */
@@ -400,7 +400,7 @@ legend{font-size:clamp(18px,1.4vw,22px);font-weight:700;margin-bottom:14px}
 }
 @media(min-width:901px){.sv li{font-size:clamp(18px,1.35vw,22px);padding:13px 0;gap:14px}}
 
-/* product video card: plays in the card, opens to landscape on hover */
+/* showreel card: plays in the card, opens to landscape on hover */
 .card.c2{overflow:visible;padding:0}
 .c2 .vid{position:absolute;left:50%;top:50%;translate:-50% -50%;width:100%;height:100%;border-radius:var(--r);overflow:hidden;background:#06141a;transition:width .5s var(--ease),height .5s var(--ease),box-shadow .5s}
 .c2 .vid video{width:100%;height:100%;object-fit:cover;display:block}
@@ -420,7 +420,7 @@ legend{font-size:clamp(18px,1.4vw,22px);font-weight:700;margin-bottom:14px}
 .js video:not(.on){opacity:0}
 video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .photo .ph,.ph2{background:#010101 url(assets/footer-bg.jpg) center/cover}
-.c2 .vid{background:#06141a url(assets/product-video.jpg) center/cover}
+.c2 .vid{background:#06141a url(assets/showreel.jpg) center/cover}
 
 /* social links in the footer */
 .socials{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:0}
@@ -438,13 +438,16 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
   .bar-row .pill{font-size:18px;line-height:1;padding:14px 24px}
 }
 
-/* home banner showreel: picture behind the headline, darkened so the words stay readable, with its own sound button */
-.hero .photo .ph{background:#010101 url(assets/showreel.jpg) center/cover}
-.hero .photo::after{display:none}
+/* home banner film: fills the banner behind the headline. It has its own sound button */
+/* 14px bigger on every side: it drifts up to 13px with the mouse */
+.hero .photo .ph{inset:-14px;background:#010101 url(assets/brand-film.jpg) center/cover}
 .hero-snd{right:var(--pad);bottom:clamp(104px,9vw,132px);z-index:3;width:56px;height:56px;box-shadow:0 0 0 1px rgba(1,1,1,.2),0 8px 24px rgba(0,0,0,.35);transition:transform .25s}
 .hero-snd:hover{transform:scale(1.08)}
 .hero-snd:focus-visible{outline:2px solid #fffadc;outline-offset:3px}
 @media(max-width:900px){.hero-snd{bottom:clamp(36px,4vw,64px);width:50px;height:50px}}
+/* shade only behind the words: the film has white scenes */
+.hero .photo::after{background:radial-gradient(ellipse 46% 48% at 100% 14%,rgba(1,1,1,.62),transparent),radial-gradient(ellipse 72% 78% at 0 100%,rgba(1,1,1,.72),transparent)}
+@media(max-width:900px){.hero .photo::after{background:linear-gradient(rgba(1,1,1,.62),rgba(1,1,1,.5) 20%,transparent 36%),linear-gradient(transparent 52%,rgba(1,1,1,.62) 74%,rgba(1,1,1,.72))}}
 
 /* soft shadow keeps the banner words readable over the bright video */
 .hero .hero-foot h1,.hero .hero-foot .tag,.hero .intro{text-shadow:0 2px 6px rgba(1,1,1,.55),0 0 28px rgba(1,1,1,.5),0 0 64px rgba(1,1,1,.35)}
@@ -454,7 +457,7 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 .hero .hero-foot h1{text-shadow:none;filter:drop-shadow(0 2px 5px rgba(1,1,1,.5)) drop-shadow(0 0 22px rgba(1,1,1,.4))}
 
 /* phones: the vertical cut of the reel fills the banner, as before */
-@media(max-width:900px){.hero .photo .ph{background-image:url(assets/showreel-p.jpg)}.hero .photo .ph video{object-fit:cover;object-position:50% 50%}}
+@media(max-width:900px){.hero .photo .ph{background-image:url(assets/brand-film-p.jpg)}.hero .photo .ph video{object-fit:cover;object-position:50% 50%}}
 
 /* client logos: dark logos on the page cream in a slow moving row, pauses under the cursor */
 .clients{margin-top:clamp(36px,4.5vw,72px);padding:clamp(12px,1.5vw,24px) 0 0;text-align:center;overflow:hidden}

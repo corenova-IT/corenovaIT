@@ -78,7 +78,7 @@ export function sitePage({ path: url, title, description, main }: Page): Respons
       /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
       () => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...organization() }).replace(/</g, "\\u003c")}</script>`
     )
-    .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=7">`);
+    .replace(/(<link rel="stylesheet" href="\/home\/home\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/home/pages.css?v=8">`);
 
   const menu = relink(between(source, '<svg width="0"', "</nav>"), hasForm).replace(
     new RegExp(`<a href="${url}">`, "g"),
