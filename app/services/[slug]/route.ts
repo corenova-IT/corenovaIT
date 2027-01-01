@@ -1,7 +1,7 @@
 import { POSTS } from "@/content/blog";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { SERVICES, type Service } from "@/content/services";
-import { heading, quoteForm, stories } from "@/lib/blocks";
+import { cases, heading, quoteForm, stories } from "@/lib/blocks";
 import { SITE_URL, between, esc, home, sitePage } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -58,6 +58,15 @@ const work = (s: Service) => {
     : "";
 };
 
+// Screens from the portfolio that belong to this service
+const portfolio = (s: Service) => {
+  const items = CASE_STUDIES.filter((c) => c.services?.includes(s.slug));
+  return items.length
+    ? `<section class="wrap portfolio" id="portfolio"><h2 class="h2">Our portfolio</h2>${cases(items)}
+<p class="more"><a class="pill lime" href="/case-studies">See all our work <i class="ar"></i></a></p></section>`
+    : "";
+};
+
 const reading = (s: Service) => {
   const items = (s.posts ?? []).flatMap((slug) => POSTS.filter((p) => p.slug === slug));
   return items.length
@@ -84,6 +93,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
 <div class="svc-head">${heading(`<a href="/services">Services</a> / ${esc(s.name)}`, `${esc(s.headline[0])} <em>${esc(s.headline[1])}</em>`, esc(s.lead))}
 <p class="wrap"><a class="pill lime" href="#quote">Get a quote <i class="ar"></i></a></p></div>
 <section class="wrap svc-film">${film(s.film)}</section>
+${portfolio(s)}
 <section class="wrap"><h2 class="h2">What we do</h2>
 <ul class="ticks">${s.items.map(([n, t]) => `<li class="rv"><b>${esc(n)}</b><br>${esc(t)}</li>`).join("")}</ul></section>
 <section class="wrap"><h2 class="h2">Is this you?</h2>

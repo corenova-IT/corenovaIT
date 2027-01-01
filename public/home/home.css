@@ -518,3 +518,19 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 
 /* phones: the full logo in the small menu, instead of the symbol and the section name */
 @media(max-width:900px){.mini{gap:20px;height:56px;padding:0 10px 0 22px}.mini img{width:152px;height:23px}.mini .now{display:none}}
+
+/* Work cards that show several projects in turn */
+.slides{position:absolute;inset:0;transition:transform 1s var(--ease)}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity 0s .9s}
+.slides img.on{opacity:1;z-index:1;transition:opacity .9s}
+.sites .slides img{object-position:50% 0}
+.work:is(:hover,:focus-visible) .slides{transform:scale(1.03)}
+.dots{position:absolute;z-index:2;right:clamp(18px,1.8vw,32px);bottom:clamp(20px,2vw,34px);display:flex;gap:7px;padding:8px 10px;border-radius:99px;background:rgba(0,0,0,.55)}
+.dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.45;transition:opacity .4s,background .4s}
+.dots i.on{opacity:1;background:var(--lime)}
+.work:has(.slides) h3{right:150px}
+.work:has(.slides)::after{z-index:1;background:linear-gradient(rgba(0,0,0,.35),transparent 24%,transparent 45%,rgba(0,0,0,.72) 74%,rgba(0,0,0,.92))}
+/* sample designs always say so, not only on hover */
+.work .chips .concept{opacity:1;translate:0 0}
+.chips .concept,.case-tags .concept{background:var(--lime)}
+.chips .concept[hidden]{display:none}

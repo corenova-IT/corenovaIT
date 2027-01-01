@@ -86,6 +86,32 @@ if (fine) $$('.work').forEach(card => {
   card.addEventListener('pointermove', move);
 });
 
+// Work cards with several projects: the next one fades in every few seconds while
+// the card is on screen, and waits while the mouse or keyboard is on it
+$$('.slides').forEach(box => {
+  const card = box.closest('.work'), pics = [...box.children], name = card.querySelector('h3'), label = card.querySelector('.concept');
+  const dots = document.createElement('span');
+  dots.className = 'dots';
+  dots.setAttribute('aria-hidden', 'true');
+  dots.innerHTML = pics.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
+  card.append(dots);
+  let at = 0, seen = false;
+  const load = p => { if (p.dataset.src) { p.src = p.dataset.src; delete p.dataset.src; } };
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && !calm) load(pics[at + 1] || pics[0]); }, { threshold: .3 }).observe(card);
+  if (calm) return;
+  setInterval(() => {
+    const to = (at + 1) % pics.length, next = pics[to];
+    if (!seen || document.hidden || card.matches(':hover,:focus-visible')) return;
+    load(next);
+    if (!next.complete || !next.naturalWidth) return; // not downloaded yet: try again next time
+    [pics, [...dots.children]].forEach(set => set.forEach((e, i) => e.classList.toggle('on', i === to)));
+    name.textContent = next.dataset.name;
+    label.hidden = !('concept' in next.dataset);
+    at = to;
+    load(pics[(at + 1) % pics.length]);
+  }, 3600);
+});
+
 // Numbers count up
 function count(el) {
   if (calm) return;

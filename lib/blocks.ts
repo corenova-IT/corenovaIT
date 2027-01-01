@@ -16,10 +16,10 @@ export const filters = (names: readonly string[]) => `
 </div>`;
 
 const card = (c: CaseStudy) => `
-<article class="case rv" data-cat="${esc(c.category)}">
-  <div class="case-pic">
+<article class="case rv${c.shot ? ` shot ${c.shot}` : ""}" data-cat="${esc(c.category)}">
+  <div class="case-pic"${c.shot === "app" ? ` style="background-image:url(${esc(c.image)})"` : ""}>
     <img loading="lazy" decoding="async" src="${esc(c.image)}" alt="${esc(c.alt)}">
-    <p class="case-tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+    <p class="case-tags">${c.concept ? '<span class="concept">Concept design</span>' : ""}${c.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
   </div>
   <h2>${esc(c.title)}</h2>
   ${c.story ? `<a class="case-more" href="/case-studies#${c.story.id}">Read the story</a>` : ""}
