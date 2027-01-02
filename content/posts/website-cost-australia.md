@@ -33,7 +33,7 @@ A website is not a one-off purchase. Ask for these in writing before you sign:
 - Updates, backups and security
 - Small changes, by the hour or in a monthly plan
 
-As one example, [Shopify's Basic plan](https://www.shopify.com/au/pricing) is $56 a month, or $42 a month paid yearly, before any apps.
+As one example, [Shopify's Basic plan](https://www.shopify.com/au/pricing) is $56 a month, or $50 a month paid yearly, before any apps. See [what Shopify really costs](/blog/shopify-fees-australia).
 
 ## One payment or a monthly plan?
 

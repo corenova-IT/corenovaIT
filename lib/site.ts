@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { AU_URL, alternates } from "@/lib/markets";
 
 // Every page is built from the home page (public/home/index.html): its menu,
 // footer, styles and script. Change them there and all pages follow.
 
-export const SITE_URL = "https://corenovait.com.au";
+export const SITE_URL = AU_URL;
 
 // The company details search engines and AI assistants read, kept in the home page only
 export const organization = (): Record<string, unknown> => {
@@ -72,6 +73,7 @@ export function sitePage({ path: url, title, description, main }: Page): Respons
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(fullTitle)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, tag: string) => `${tag}${esc(description)}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, (_, tag: string) => `${tag}${SITE_URL}${url}`)
+    .replace(/(?=<meta name="theme-color")/, () => alternates(url))
     .replace(/(<meta property="og:title" content=")[^"]*/, (_, tag: string) => `${tag}${esc(fullTitle)}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, (_, tag: string) => `${tag}${esc(description)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, (_, tag: string) => `${tag}${SITE_URL}${url}`)

@@ -19,7 +19,7 @@ export type Service = {
   faq: Pair[];
   work?: string[]; // case study story ids
   posts?: string[]; // article slugs
-  guide?: boolean; // longer text in content/services/<slug>.md
+  guide?: string; // longer text: a file inside content/
 };
 
 export const SERVICES: Service[] = [
@@ -105,7 +105,7 @@ export const SERVICES: Service[] = [
       ["Can you move my existing store?", "Yes. We move products and customers and redirect old addresses so links and search results keep working."],
       ["Do you test payments before launch?", "Yes. We place test orders and check the refunds and failed payments as well as the sales."],
     ],
-    posts: ["shopify-vs-woocommerce-australia", "payment-gateway-australia", "stripe-fees-australia"],
+    posts: ["shopify-fees-australia", "shopify-vs-woocommerce-australia", "payment-gateway-australia"],
   },
   {
     slug: "custom-built-websites",
@@ -165,7 +165,7 @@ export const SERVICES: Service[] = [
     ],
     work: ["speednetrdc"],
     posts: ["custom-crm-vs-off-the-shelf", "web-app-vs-website", "freelancer-agency-or-offshore-developer"],
-    guide: true,
+    guide: "services/custom-software.md",
   },
   {
     slug: "web-apps",

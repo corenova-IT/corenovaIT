@@ -13,15 +13,15 @@
 
 ## What Shopify costs in Australia
 
-Prices are from [Shopify's Australian pricing page](https://www.shopify.com/au/pricing), checked on 25 December 2026.
+Prices are from [Shopify's Australian pricing page](https://www.shopify.com/au/pricing), checked on 3 January 2027.
 
 | Plan | Paid monthly | Paid yearly | Australian card online |
 |---|---|---|---|
-| Basic | $56 a month | $42 a month | 1.7% + 30c |
-| Grow | $149 a month | $114 a month | 1.55% + 30c |
-| Advanced | $575 a month | $431 a month | 1.35% + 30c |
+| Basic | $56 a month | $50 a month | 1.7% + 30c |
+| Grow | $149 a month | $134 a month | 1.55% + 30c |
+| Advanced | $575 a month | $519 a month | 1.35% + 30c |
 
-Moving from Basic to Grow for the lower card rate alone only pays off at around $62,000 of online card sales a month on monthly billing. Below that, upgrade for the features or not at all.
+See [every Shopify fee in Australia](/blog/shopify-fees-australia) for the full list. Moving from Basic to Grow for the lower card rate alone only pays off at around $62,000 of online card sales a month on monthly billing. Below that, upgrade for the features or not at all.
 
 Wix changes its prices by country and runs frequent offers, so check [the Wix plans page](https://www.wix.com/plans) for today's figure. [Wix says](https://support.wix.com/en/article/choosing-a-premium-plan) its Light plan can't accept payments, so you need Core or higher to sell.
 

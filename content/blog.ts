@@ -16,12 +16,25 @@ export type Post = {
   image: string;
   alt: string;
   credit?: { name: string; url: string }; // for stock photos
+  file?: string; // text file inside content/, when it is not posts/<slug>.md
+  au?: string; // on a UK article: the slug of the same article on corenovait.com.au
   ask: { title: string; text: string; interest: string }; // interest: a tick box on the enquiry form
 };
 
 const pic = (name: string) => `/home/assets/${name}.jpg`;
 
 export const POSTS: Post[] = [
+  {
+    slug: "shopify-fees-australia",
+    title: "Shopify fees in Australia: what it really costs",
+    seoTitle: "Shopify Fees Australia 2027: Full Cost Guide",
+    date: "2027-01-03",
+    category: "Websites",
+    summary: "Shopify costs $56 a month on Basic in Australia, plus 1.7% + 30c a sale. See every plan, fee and hidden cost, and when it's worth upgrading.",
+    image: "/blog/shopify-fees.jpg",
+    alt: "Shopify plans in Australia per month: Basic $56, Grow $149, Advanced $575",
+    ask: { title: "Planning a Shopify store?", text: "Tell us what you sell and how many orders you expect. We'll tell you which plan fits, which apps you can skip and what the build would cost.", interest: "Web development" },
+  },
   {
     slug: "seo-cost-australia",
     title: "How much does SEO cost in Australia?",
@@ -234,7 +247,7 @@ export const POSTS: Post[] = [
   },
 ];
 
-export const bodyOf = (p: Post) => readFileSync(path.join(process.cwd(), "content", "posts", `${p.slug}.md`), "utf8");
+export const bodyOf = (p: Post) => readFileSync(path.join(process.cwd(), "content", p.file ?? `posts/${p.slug}.md`), "utf8");
 
 export const niceDate = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

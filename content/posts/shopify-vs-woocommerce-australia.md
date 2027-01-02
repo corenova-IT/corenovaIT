@@ -4,7 +4,7 @@
 
 | | Shopify | WooCommerce |
 |---|---|---|
-| Software cost | From $42 a month, paid yearly | Free |
+| Software cost | From $50 a month, paid yearly | Free |
 | Hosting | Included | You arrange and pay for it |
 | Updates and security | Handled for you | Your responsibility |
 | Changing how it works | Themes and apps, with limits | Almost anything, with a developer |
@@ -15,16 +15,16 @@
 
 WooCommerce's [own pricing page](https://woocommerce.com/pricing/) says most stores pay $25 to $350 a month for hosting, and $29 to $299 a year for each paid extension. The page doesn't state the currency. Add someone's time to update WordPress, the theme and every plugin, and to fix things when two of them clash.
 
-[Shopify Basic](https://www.shopify.com/au/pricing) is $56 a month, or $42 a month paid yearly. Paid apps are extra there as well.
+[Shopify Basic](https://www.shopify.com/au/pricing) is $56 a month, or $50 a month paid yearly (checked on 3 January 2027). Paid apps are extra there as well. Our guide to [Shopify fees](/blog/shopify-fees-australia) lists every cost.
 
 Here is one year for a small store, using those prices:
 
 | Yearly cost | Shopify Basic | WooCommerce |
 |---|---|---|
-| Plan or hosting | $504, paid yearly | $300 to $4,200 |
+| Plan or hosting | $600, paid yearly | $300 to $4,200 |
 | Paid extras | $1,200 for five apps at $20 a month | $87 to $897 for three extensions |
 | Updates and fixes | Included for the platform | Your time, or a developer's |
-| Total before card fees | $1,704 | $387 to $5,097, plus upkeep |
+| Total before card fees | $1,800 | $387 to $5,097, plus upkeep |
 
 The five apps and three extensions are examples, and the WooCommerce prices may be in US dollars, so treat this as a rough guide. WooCommerce can be the cheaper choice if you look after it yourself. If you pay someone to do that, the gap closes quickly.
 
