@@ -23,6 +23,8 @@ Square says sellers who joined before 30 May 2024 may still pay 1.9% in person o
 | $100 | $2.20 | $1.95 | $1.60 | $1.75 |
 | $500 | $11.00 | $8.55 | $8.00 | $8.35 |
 
+To check your own amount, use our free [payment fee calculator](/payment-fee-calculator).
+
 A café selling $10 lunches online saves with Square. A business taking $500 bookings online saves with Stripe.
 
 ## Fees are not the whole decision

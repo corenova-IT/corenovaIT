@@ -27,6 +27,8 @@ The 30c matters more than people expect. On any sale under about $18, it costs m
 | $500 | $8.55 | 1.71% | $3.50 |
 | $1,000 | $16.80 | 1.68% | $3.50 |
 
+To check your own amount, use our free [payment fee calculator](/payment-fee-calculator).
+
 Two things stand out:
 
 - **If you sell small items,** a minimum order or a bundle lowers your real rate quickly.

@@ -1,5 +1,6 @@
 import { markdown } from "@/lib/markdown";
-import { SITE_URL, esc, sitePage } from "@/lib/site";
+import { sitePage } from "@/lib/site";
+import { toolFaq, toolSchema } from "@/lib/tools";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -38,45 +39,13 @@ navigator.clipboard.writeText("Before GST: "+v("gst-net")+"\\nGST (10%): "+v("gs
 run();
 })()`;
 
-const schema = () => {
-  const url = `${SITE_URL}${URL_PATH}`;
-  const data = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        name: "GST Calculator Australia",
-        description: DESCRIPTION,
-        url,
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "Any",
-        inLanguage: "en-AU",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "AUD" },
-        provider: { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "CoreNovaIT", url: `${SITE_URL}/` },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "GST calculator", item: url },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-      },
-    ],
-  };
-  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
-};
-
 export function GET() {
   const md = readFileSync(path.join(process.cwd(), "content", "gst-calculator.md"), "utf8");
   return sitePage({
     path: URL_PATH,
     title: "GST Calculator Australia: Add or Remove 10% GST",
     description: DESCRIPTION,
-    main: `${schema()}
+    main: `${toolSchema("GST Calculator Australia", URL_PATH, DESCRIPTION, FAQ)}
 <section class="wrap calc-head">
   <div>
     <p class="tag">[ Free tool ]</p>
@@ -104,8 +73,7 @@ export function GET() {
 <article class="wrap article">
   ${markdown(md)}
 </article>
-<section class="wrap faq-list"><h2 class="h2">Common questions</h2>
-<div class="qa">${FAQ.map(([q, a], i) => `<details class="rv" name="faq"${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
+${toolFaq(FAQ)}
 <section class="wrap"><aside class="ask">
   <h2>Still working things out by hand?</h2>
   <p>If quotes, invoices or reports take hours each week, software can do the sums for you. We build calculators, customer portals and internal tools for small businesses.</p>

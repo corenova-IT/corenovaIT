@@ -28,6 +28,8 @@ All rates come from each company's own Australian pricing page, checked on 25 De
 
 Square is cheapest on small orders because it has no fixed 30c. Stripe is cheaper once an order passes about $55. The figures are for Australian customers paying with a standard card. Overseas cards cost more, and so does American Express on Shopify Payments (2.9% + 30c on Basic).
 
+To check your own amount, use our free [payment fee calculator](/payment-fee-calculator).
+
 ## Watch for Shopify's extra fee
 
 If you run a Shopify store but take cards through another provider, Shopify adds its own charge on top: 2% on Basic, 1% on Grow and 0.6% on Advanced. On $20,000 of monthly sales, the Basic charge alone is $400. Most Shopify stores should use Shopify Payments for this reason.

@@ -231,7 +231,7 @@
 .calc legend,.calc-amount{font-size:17px;font-weight:600}
 .calc legend{margin-bottom:12px}
 .calc .pick{display:grid;grid-template-columns:1fr 1fr}
-.calc .pick span{text-align:center;color:var(--ink)}
+.calc .pick span{display:grid;place-items:center;height:100%;padding-inline:10px;text-align:center;line-height:1.25;color:var(--ink)}
 .calc .pick input:focus-visible+span,.calc .pill:focus-visible{outline:3px solid #fffadc;outline-offset:3px}
 .calc-amount{display:block;margin-top:24px}
 .calc-box{display:flex;align-items:center;gap:8px;margin-top:10px;background:#fff;color:var(--ink);border-radius:16px;padding:0 20px;font-size:clamp(30px,2.6vw,42px);font-weight:700}
@@ -252,3 +252,14 @@
 .calc-head~section>.ask{margin-top:0;max-width:none!important}
 .calc-head~section>.ask p{margin-top:20px;font-size:clamp(17px,1.25vw,20px);line-height:1.6}
 @media(max-width:900px){.calc-head{grid-template-columns:1fr;padding-top:112px;gap:24px}.calc-head .lead{margin-top:14px}}
+
+/* Payment fee calculator */
+.calc select{display:block;width:100%;margin-top:10px;font:inherit;font-weight:600;font-size:18px;color:var(--ink);background:#fff;border:0;border-right:14px solid #fff;border-radius:16px;padding:16px 4px 16px 18px}
+.calc select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.calc table{width:100%;border-collapse:collapse;margin-top:20px;font-variant-numeric:tabular-nums}
+.calc :is(th,td){text-align:right;vertical-align:top;padding:12px 0 12px 12px;border-top:1px solid rgba(255,251,241,.16);font-size:18px;font-weight:700}
+.calc :is(th,td):first-child{text-align:left;padding-left:0}
+.calc thead th{border:0;padding-block:0 8px;font-size:15px;font-weight:500;color:#b9b5a1}
+.calc small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:#b9b5a1}
+.calc .low :is(th,td){color:var(--lime)}
+.calc em{display:inline-block;font-style:normal;font-size:12px;line-height:1;background:var(--lime);color:var(--ink);border-radius:99px;padding:5px 9px;vertical-align:2px;white-space:nowrap}
