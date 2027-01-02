@@ -57,4 +57,4 @@ A small one usually costs $30,000 to $80,000 and takes 8 to 14 weeks, according 
 
 ### Do I need a custom web app, or is there a ready-made one?
 
-Look for a ready-made tool first. Booking, invoicing and job management all have good ones. A [custom web app](/services/web-apps) is worth it when no tool fits, or when you are paying for three tools and still copying details between them.
+Look for a ready-made tool first. Booking, invoicing and job management all have good ones. A [custom web app](/services/web-apps) or other [custom software](/services/custom-software) is worth it when no tool fits, or when you are paying for three tools and still copying details between them.

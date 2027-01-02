@@ -2,7 +2,10 @@ import { POSTS } from "@/content/blog";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { SERVICES, type Service } from "@/content/services";
 import { cases, heading, quoteForm, stories } from "@/lib/blocks";
+import { markdown } from "@/lib/markdown";
 import { SITE_URL, between, esc, home, sitePage } from "@/lib/site";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
 export const dynamic = "force-static";
 
@@ -67,6 +70,11 @@ const portfolio = (s: Service) => {
     : "";
 };
 
+const guide = (s: Service) =>
+  s.guide
+    ? `<article class="wrap article">${markdown(readFileSync(path.join(process.cwd(), "content", "services", `${s.slug}.md`), "utf8"))}</article>`
+    : "";
+
 const reading = (s: Service) => {
   const items = (s.posts ?? []).flatMap((slug) => POSTS.filter((p) => p.slug === slug));
   return items.length
@@ -100,6 +108,7 @@ ${portfolio(s)}
 <ul class="ticks">${s.fit.map((t) => `<li class="rv">${esc(t)}</li>`).join("")}</ul></section>
 <section class="wrap process"><h2 class="h2">How it works</h2>
 <ol>${(s.steps ?? BUILD_STEPS).map(([n, t], i) => `<li class="rv" style="--d:${i}"><b>${i + 1}</b><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join("")}</ol></section>
+${guide(s)}
 ${work(s)}
 <section class="wrap faq-list"><h2 class="h2">Common questions</h2>
 <div class="qa">${s.faq.map(([q, a], i) => `<details class="rv" name="faq"${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>

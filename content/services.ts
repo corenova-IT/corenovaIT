@@ -19,6 +19,7 @@ export type Service = {
   faq: Pair[];
   work?: string[]; // case study story ids
   posts?: string[]; // article slugs
+  guide?: boolean; // longer text in content/services/<slug>.md
 };
 
 export const SERVICES: Service[] = [
@@ -134,6 +135,37 @@ export const SERVICES: Service[] = [
     ],
     work: ["speednetrdc"],
     posts: ["website-cost-australia", "freelancer-agency-or-offshore-developer", "web-app-vs-website"],
+  },
+  {
+    slug: "custom-software",
+    name: "Custom software",
+    interest: "Web apps",
+    film: "s-web-apps",
+    title: "Custom Software Development Australia",
+    description: "Custom software for Australian small businesses: internal tools, portals, system connections and automation. See typical costs and get a quote.",
+    headline: ["Custom software", "built around your business."],
+    lead: "Custom software does a job your ready-made tools can't. We design and build internal tools, portals and system connections for small and growing businesses, one useful part at a time.",
+    items: [
+      ["Internal tools", "Replace shared spreadsheets and paper forms with one system."],
+      ["System connections", "Make your website, accounting, stock and CRM share the same data."],
+      ["Workflow automation", "Approvals, reminders and documents that no longer need chasing."],
+      ["Quoting and job systems", "Your own pricing rules, from first quote to final invoice."],
+      ["Customer and staff portals", "Logins that show each person only what they need."],
+      ["Reports and dashboards", "Numbers from several systems on one screen."],
+      ["Old software rebuilt", "Move off a system nobody can update, and bring your data with you."],
+      ["AI features", "Read documents, sort requests and draft replies, with a person checking."],
+    ],
+    fit: ["Staff copy the same details from one system to another.", "The business depends on a spreadsheet only one person understands.", "You pay for several tools and still work around them."],
+    faq: [
+      ["Who owns the software and the code?", "You do. Ownership is agreed before we start and everything is transferable to you."],
+      ["Can we start with something small?", "Yes, and we recommend it. Build the part that wastes the most time, use it, then decide what comes next."],
+      ["Can it connect to Xero, MYOB or Shopify?", "Usually, yes. All three let other software connect to them. We check that the exact data you need is available before we quote."],
+      ["What happens after launch?", "Each project has a bug-fix window, and you can add ongoing support if you want it."],
+      ["Can you take over software someone else built?", "Often, yes. We look at the code first and tell you whether to repair it or rebuild it."],
+    ],
+    work: ["speednetrdc"],
+    posts: ["custom-crm-vs-off-the-shelf", "web-app-vs-website", "freelancer-agency-or-offshore-developer"],
+    guide: true,
   },
   {
     slug: "web-apps",

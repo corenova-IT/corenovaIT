@@ -221,3 +221,34 @@
 .company{padding-block:clamp(36px,4vw,64px);font-size:16px;line-height:1.7}
 .company h2{font-size:18px;margin-bottom:16px}
 .company div{display:flex;flex-wrap:wrap;gap:24px clamp(40px,6vw,96px)}
+
+/* GST calculator: title on the left, the tool on the right */
+.calc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(28px,4vw,80px);align-items:center;padding-top:clamp(120px,11vw,180px)}
+.calc-head .ph-title{font-size:clamp(44px,6.4vw,112px)}
+.calc-head .lead{font-size:clamp(18px,1.5vw,24px);max-width:26em}
+.calc{background:#010101;color:#fffadc;border-radius:var(--r);padding:clamp(22px,2.6vw,46px)}
+.calc fieldset{border:0;padding:0;margin:0}
+.calc legend,.calc-amount{font-size:17px;font-weight:600}
+.calc legend{margin-bottom:12px}
+.calc .pick{display:grid;grid-template-columns:1fr 1fr}
+.calc .pick span{text-align:center;color:var(--ink)}
+.calc .pick input:focus-visible+span,.calc .pill:focus-visible{outline:3px solid #fffadc;outline-offset:3px}
+.calc-amount{display:block;margin-top:24px}
+.calc-box{display:flex;align-items:center;gap:8px;margin-top:10px;background:#fff;color:var(--ink);border-radius:16px;padding:0 20px;font-size:clamp(30px,2.6vw,42px);font-weight:700}
+.calc-box:focus-within{outline:3px solid var(--lime);outline-offset:3px}
+.calc-box i{font-style:normal;color:#57543f}
+.calc-box input{flex:1;min-width:0;width:100%;font:inherit;color:inherit;background:none;border:0;outline:0;padding:14px 0;font-variant-numeric:tabular-nums}
+.calc-err{margin-top:12px;color:#ffb4a6;font-weight:600}
+.calc dl{margin:22px 0 24px}
+.calc dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;border-top:1px solid rgba(255,251,241,.16);padding:13px 0;font-size:18px}
+.calc dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.calc .sum{color:var(--lime);font-weight:600}
+.calc .sum dd{font-size:clamp(28px,2.4vw,40px);line-height:1.1}
+.calc .pill{font:inherit;font-weight:700;font-size:17px;line-height:1;border:0;background:#fffadc;color:var(--ink);cursor:pointer}
+.calc .pill:hover{background:var(--lime)}
+.calc .pill:disabled{opacity:.45;cursor:default}
+.calc-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.calc-head~.faq-list .h2{margin-bottom:clamp(24px,2.6vw,44px)}
+.calc-head~section>.ask{margin-top:0;max-width:none!important}
+.calc-head~section>.ask p{margin-top:20px;font-size:clamp(17px,1.25vw,20px);line-height:1.6}
+@media(max-width:900px){.calc-head{grid-template-columns:1fr;padding-top:112px;gap:24px}.calc-head .lead{margin-top:14px}}
