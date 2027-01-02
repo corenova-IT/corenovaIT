@@ -23,6 +23,17 @@ const pic = (name: string) => `/home/assets/${name}.jpg`;
 
 export const POSTS: Post[] = [
   {
+    slug: "seo-cost-australia",
+    title: "How much does SEO cost in Australia?",
+    seoTitle: "SEO Cost Australia 2027: Prices Per Month",
+    date: "2027-01-02",
+    category: "SEO & marketing",
+    summary: "SEO costs most small Australian businesses $1,500 to $3,000 a month. See what each price buys, when it pays for itself and what to ask first.",
+    image: "/blog/seo-cost.jpg",
+    alt: "SEO prices per month in Australia: local from $499, small business $1,500 to $3,000, competitive $3,000 to $6,000",
+    ask: { title: "Got an SEO quote?", text: "Send it to us with your website address. We'll tell you what it covers, what it leaves out and whether we would do it differently.", interest: "SEO & marketing" },
+  },
+  {
     slug: "google-ads-cost-australia",
     title: "How much do Google Ads cost in Australia?",
     seoTitle: "Google Ads Cost Australia 2027: Clicks, Fees, GST",

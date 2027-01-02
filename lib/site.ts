@@ -66,14 +66,15 @@ export function sitePage({ path: url, title, description, main }: Page): Respons
   const hasForm = main.includes('id="form"');
   const fullTitle = `${title} | CoreNovaIT`;
 
+  // Functions, not strings: in a replacement string the "$1" of "$1,500" would be read as a group
   const head = between(source, "<head>", "</head>")
     .replace(/<link rel="preload"[^>]*>\r?\n?/g, "") // the banner pictures are on the home page only
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(fullTitle)}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(description)}`)
-    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${SITE_URL}${url}`)
-    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(fullTitle)}`)
-    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(description)}`)
-    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE_URL}${url}`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(fullTitle)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, (_, tag: string) => `${tag}${esc(description)}`)
+    .replace(/(<link rel="canonical" href=")[^"]*/, (_, tag: string) => `${tag}${SITE_URL}${url}`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, (_, tag: string) => `${tag}${esc(fullTitle)}`)
+    .replace(/(<meta property="og:description" content=")[^"]*/, (_, tag: string) => `${tag}${esc(description)}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, (_, tag: string) => `${tag}${SITE_URL}${url}`)
     .replace(
       /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
       () => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...organization() }).replace(/</g, "\\u003c")}</script>`

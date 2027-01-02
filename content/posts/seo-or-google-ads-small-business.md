@@ -13,7 +13,7 @@
 
 ## What each one costs in Australia
 
-**SEO:** most small businesses pay [$1,500 to $3,000 a month](https://whatsthedamage.com.au/seo-cost/), according to What's the Damage. You can do part of it yourself for the cost of your time.
+**SEO:** most small businesses pay [$1,500 to $3,000 a month](https://whatsthedamage.com.au/seo-cost/), according to What's the Damage. You can do part of it yourself for the cost of your time. See our full guide to [SEO prices in Australia](/blog/seo-cost-australia).
 
 **Google Ads:** Google sets no fixed price. The cost of a click depends on what you sell. One Australian agency, [Websites That Sell](https://www.websitesthatsell.com.au/ppc/google-ads-cost/), publishes these averages from its own clients:
 

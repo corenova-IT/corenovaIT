@@ -10,7 +10,7 @@ Not sure which to pay for first? We compare the two in [SEO or Google Ads](/blog
 
 ## How much does SEO cost in Australia?
 
-Most small businesses that hire help pay **$1,500 to $3,000 a month**, according to [What's the Damage](https://whatsthedamage.com.au/seo-cost/). [Prosperity Media](https://prosperitymedia.com.au/how-much-does-seo-cost-in-australia-2026-guide/), an SEO agency, gives a similar figure of $1,500 to $2,500 or more. Both were checked on 27 December 2026. Work on a single local area can cost less.
+Most small businesses that hire help pay **$1,500 to $3,000 a month**, according to [What's the Damage](https://whatsthedamage.com.au/seo-cost/). [Prosperity Media](https://prosperitymedia.com.au/how-much-does-seo-cost-in-australia-2026-guide/), an SEO agency, gives a similar figure of $1,500 to $2,500 or more. Both were checked on 27 December 2026. Work on a single local area can cost less. See [what each SEO price includes](/blog/seo-cost-australia).
 
 Before you pay, ask what will be done each month and how you will see it. A report full of rankings isn't an answer. Pages written, problems fixed and enquiries counted are.
 
