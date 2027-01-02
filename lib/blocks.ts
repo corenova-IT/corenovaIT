@@ -35,6 +35,7 @@ export const stories = (items: CaseStudy[] = CASE_STUDIES) =>
   <h3>The need</h3><p>${esc(story.need)}</p>
   <h3>What we did</h3><p>${esc(story.did)}</p>
   <h3>The result</h3><p>${esc(story.result)}</p>
+  <p><a href="${esc(story.site)}" target="_blank" rel="noopener">Visit ${esc(title)}</a></p>
 </article>`]
         : []
     )

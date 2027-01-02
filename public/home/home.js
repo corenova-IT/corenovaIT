@@ -89,14 +89,15 @@ if (fine) $$('.work').forEach(card => {
 // Work cards with several projects: the next one fades in every few seconds while
 // the card is on screen, and waits while the mouse or keyboard is on it
 $$('.slides').forEach(box => {
-  const card = box.closest('.work'), pics = [...box.children], name = card.querySelector('h3'), label = card.querySelector('.concept');
+  const later = box.querySelector('template');
+  const card = box.closest('.work'), pics = [box.children[0], ...later.content.children], name = card.querySelector('h3'), label = card.querySelector('.concept');
   const dots = document.createElement('span');
   dots.className = 'dots';
   dots.setAttribute('aria-hidden', 'true');
   dots.innerHTML = pics.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
   card.append(dots);
   let at = 0, seen = false;
-  const load = p => { if (p.dataset.src) { p.src = p.dataset.src; delete p.dataset.src; } };
+  const load = p => { if (!p.isConnected) box.append(p); }; // pictures in the template download only once they are added
   new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && !calm) load(pics[at + 1] || pics[0]); }, { threshold: .3 }).observe(card);
   if (calm) return;
   setInterval(() => {

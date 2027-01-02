@@ -21,6 +21,15 @@ const andy = `<section class="wrap" id="australia">
   </div>
 </section>`;
 
+// UK company law: the website must show each company's full name, number, place of registration and registered office
+const company = `<section class="wrap company" id="company">
+  <h2>Company details</h2>
+  <div>
+    <p><b>CoreNovaIT International Ltd</b><br>Company number 17610062<br>Registered in England and Wales<br>Registered office: 195a Lewisham Way, London SE4 1UY</p>
+    <p><b>CoreNovaIT Ltd</b><br>Company number 16334214<br>Registered in England and Wales<br>Registered office: 248 Meadway, Birmingham B33 8NN</p>
+  </div>
+</section>`;
+
 export const dynamic = "force-static";
 
 export function GET() {
@@ -51,6 +60,7 @@ ${andy}
   <p class="more"><a class="pill lime" href="/case-studies">All case studies <i class="ar"></i></a></p>
 </section>
 ${testimonial()}
-${quoteForm()}`,
+${quoteForm()}
+${company}`,
   });
 }
